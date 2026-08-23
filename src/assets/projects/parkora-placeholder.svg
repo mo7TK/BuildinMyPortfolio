@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Parkora project placeholder</title>
+  <desc id="desc">An abstract parking detection system diagram placeholder.</desc>
+  <rect width="1200" height="720" fill="#111a1b"/>
+  <path d="M80 570 260 150h680l180 420H80Z" fill="#172223" stroke="#3a4d4e" stroke-width="4"/>
+  <path d="M360 570V300h170v270M670 570V300h170v270" fill="none" stroke="#68e0b1" stroke-width="8" opacity=".8"/>
+  <circle cx="600" cy="170" r="56" fill="#68e0b1" opacity=".18" stroke="#68e0b1" stroke-width="4"/>
+  <path d="M600 140v60M570 170h60" stroke="#68e0b1" stroke-width="6"/>
+  <text x="80" y="90" fill="#f1f5f4" font-family="monospace" font-size="32">PARKORA / COMPUTER VISION</text>
+</svg>

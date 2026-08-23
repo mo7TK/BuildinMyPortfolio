@@ -1,0 +1,96 @@
+export interface Project {
+  id: string;
+  title: string;
+  description: string;
+  detailedDescription?: string;
+  technologies: string[];
+  category: string;
+  featured?: boolean;
+  image?: string;
+  githubUrl?: string;
+  liveDemoUrl?: string;
+  caseStudyUrl?: string;
+  problem?: string;
+  solution?: string;
+  howItWorks?: string;
+  challenges?: string[];
+  results?: string;
+}
+
+export interface Skill {
+  name: string;
+  category: string;
+  icon: string;
+  description?: string;
+}
+
+export interface SocialLink {
+  label: string;
+  href: string;
+  icon?: string;
+}
+
+export interface ContactConfig {
+  email: string;
+  linkedinUrl: string;
+  githubUrl: string;
+}
+
+export interface Education {
+  title: string;
+  organization?: string;
+  location?: string;
+  startDate?: string;
+  endDate?: string;
+  description?: string;
+  category: "education";
+  technologies?: string[];
+  link?: string;
+}
+
+export interface Experience {
+  title: string;
+  organization?: string;
+  location?: string;
+  startDate?: string;
+  endDate?: string;
+  description?: string;
+  category: "experience";
+  technologies?: string[];
+  link?: string;
+}
+
+export interface NavigationItem {
+  label: string;
+  href: `#${string}`;
+}
+
+export interface AboutHighlight {
+  title: string;
+  description: string;
+  marker: string;
+}
+
+export interface CVConfig {
+  filePath: string;
+  title: string;
+  downloadFileName: string;
+  lastUpdated?: string;
+  previewImage?: string;
+}
+
+export interface GitHubConfig {
+  username: string;
+  profileUrl: string;
+  displayName?: string;
+}
+
+export interface Repository {
+  name: string;
+  description: string;
+  primaryLanguage?: string;
+  technologies?: string[];
+  stars?: number;
+  forks?: number;
+  githubUrl?: string;
+}
