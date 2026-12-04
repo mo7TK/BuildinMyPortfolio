@@ -1,8 +1,16 @@
+export type ProjectStatus = "production" | "finished" | "in-progress";
+
 export interface Project {
   id: string;
   title: string;
   description: string;
   detailedDescription?: string;
+  /** Paragraphs shown in the detail modal. Falls back to detailedDescription. */
+  longDescription?: string[];
+  /** Highlighted line under the title in the detail modal. */
+  subtitle?: string;
+  year?: number;
+  status?: ProjectStatus;
   technologies: string[];
   category: string;
   featured?: boolean;
@@ -13,6 +21,8 @@ export interface Project {
   problem?: string;
   solution?: string;
   howItWorks?: string;
+  keyFeatures?: string[];
+  highlights?: string[];
   challenges?: string[];
   results?: string;
 }

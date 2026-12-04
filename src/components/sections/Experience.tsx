@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
-import { education, experience } from "../../data/portfolio";
+import { education, experience } from "../../data/data-portfolio";
 import type {
   Education,
   Experience as ExperienceItem,
-} from "../../types/portfolio";
+} from "../../types/types-portfolio";
 import SectionHeading from "../ui/SectionHeading";
 import { useLanguage } from "../../context/LanguageContext";
 

@@ -1,16 +1,13 @@
 import { useEffect, useState } from "react";
-import CVButtons from "../ui/CVButtons";
 import IconButton from "../ui/IconButton";
 import { useLanguage } from "../../context/LanguageContext";
-import type { CVConfig } from "../../types/portfolio";
-import type { NavigationItem } from "../../types/portfolio";
+import type { NavigationItem } from "../../types/types-portfolio";
 
 interface NavbarProps {
   items: NavigationItem[];
-  cvConfig: CVConfig;
 }
 
-function Navbar({ items, cvConfig }: NavbarProps) {
+function Navbar({ items }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("top");
@@ -88,7 +85,7 @@ function Navbar({ items, cvConfig }: NavbarProps) {
     };
 
     const closeMenuOnDesktop = () => {
-      if (window.innerWidth > 760) setIsMenuOpen(false);
+      if (window.innerWidth > 1210) setIsMenuOpen(false);
     };
 
     document.addEventListener("keydown", closeMenuOnEscape);
@@ -160,13 +157,6 @@ function Navbar({ items, cvConfig }: NavbarProps) {
               </li>
             );
           })}
-          <li className="nav-cv-item">
-            <CVButtons
-              config={cvConfig}
-              showDownload={false}
-              className="nav-cv"
-            />
-          </li>
           <li className="theme-toggle-item">
             <IconButton
               className="theme-toggle"

@@ -1,4 +1,4 @@
-import type { SocialLink } from "../../types/portfolio";
+import type { SocialLink } from "../../types/types-portfolio";
 
 interface SocialLinkItemProps {
   link: SocialLink;

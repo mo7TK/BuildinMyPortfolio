@@ -193,6 +193,9 @@ h3 {
 
 .button,
 .icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
   font-size: var(--text-sm);

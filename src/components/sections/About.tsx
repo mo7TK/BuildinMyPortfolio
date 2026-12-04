@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
-import { aboutHighlights } from "../../data/portfolio";
+import { aboutHighlights } from "../../data/data-portfolio";
 import SectionHeading from "../ui/SectionHeading";
 import { useLanguage } from "../../context/LanguageContext";
 

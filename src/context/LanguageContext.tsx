@@ -78,6 +78,19 @@ const translations: Record<string, string> = {
   "How it works": "Fonctionnement",
   Results: "Résultats",
   "Main challenges": "Principaux défis",
+  "Technical stack": "Distribution technique",
+  "Key features": "Fonctionnalités clés",
+  Highlights: "Points forts",
+  "Technical challenges": "Défis techniques",
+  "In production": "En production",
+  Finished: "Terminé",
+  "In progress": "En cours",
+  Open: "Ouvrir",
+  Share: "Partager",
+  "Link copied": "Lien copié",
+  Projects: "Projets",
+  "Previous projects": "Projets précédents",
+  "Next projects": "Projets suivants",
   "Read case study": "Lire l'étude de cas",
   "Date to be added": "Date à ajouter",
   Present: "Présent",
@@ -138,6 +151,7 @@ export function LanguageProvider({ children }: PropsWithChildren) {
   );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useLanguage() {
   const context = useContext(LanguageContext);
   if (!context)

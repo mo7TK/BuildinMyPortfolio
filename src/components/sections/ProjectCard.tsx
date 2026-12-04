@@ -1,89 +1,63 @@
-import { useState } from "react";
 import type { CSSProperties } from "react";
-import type { Project } from "../../types/portfolio";
-import ProjectDetails from "./ProjectDetails";
+import type { Project } from "../../types/types-portfolio";
+import { projectStatusLabels } from "./projectStatus";
 import { useLanguage } from "../../context/LanguageContext";
 
 interface ProjectCardProps {
   project: Project;
   index: number;
+  onOpen: () => void;
 }
 
-function ProjectCard({ project, index }: ProjectCardProps) {
+function ProjectCard({ project, index, onOpen }: ProjectCardProps) {
   const { t } = useLanguage();
-  const [isDetailsOpen, setIsDetailsOpen] = useState(false);
+  const stackPreview = project.technologies.slice(0, 3).join(" · ");
 
   return (
     <article
-      className={`project-card ${project.featured ? "project-card-featured" : ""}`}
+      className="project-card"
       style={{ "--project-index": index } as CSSProperties}
     >
-      <button
-        className="project-image-button"
-        type="button"
-        onClick={() => setIsDetailsOpen(true)}
-        aria-label={`Open ${project.title} details`}
-      >
-        <img src={project.image} alt={`${project.title} project placeholder`} />
-        <span className="project-image-overlay">
-          {t("View details")} <span aria-hidden="true">↗</span>
-        </span>
-      </button>
-      <div className="project-card-content">
-        <div className="project-card-meta">
-          <span className="project-category">{project.category}</span>
-          {project.featured ? (
-            <span className="project-featured-label">{t("Featured")}</span>
-          ) : null}
+      <span className="project-rank" aria-hidden="true">
+        {index + 1}
+      </span>
+      <div className="project-card-surface">
+        <div className="project-media">
+          <img src={project.image} alt="" loading="lazy" decoding="async" />
+          <span className="project-open" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            {t("Open")}
+          </span>
         </div>
-        <h3>{project.title}</h3>
-        <p>{t(project.description)}</p>
-        <div
-          className="project-technologies"
-          aria-label={`${project.title} technologies`}
-        >
-          {project.technologies.map((technology) => (
-            <span className="badge" key={technology}>
-              {technology}
-            </span>
-          ))}
-        </div>
-        <div className="project-card-actions">
-          <button
-            className="text-link project-details-link"
-            type="button"
-            onClick={() => setIsDetailsOpen(true)}
-          >
-            {t("Explore project")} <span aria-hidden="true">↗</span>
-          </button>
-          {project.githubUrl ? (
-            <a
-              className="button button-secondary"
-              href={project.githubUrl}
-              target="_blank"
-              rel="noreferrer"
-            >
-              GitHub
-            </a>
-          ) : null}
-          {project.liveDemoUrl ? (
-            <a
-              className="button button-primary"
-              href={project.liveDemoUrl}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {t("Live Demo")}
-            </a>
-          ) : null}
+        <div className="project-card-body">
+          <div className="project-card-title-row">
+            <h3>
+              <button
+                className="project-card-trigger"
+                type="button"
+                onClick={onOpen}
+                aria-haspopup="dialog"
+              >
+                {project.title}
+              </button>
+            </h3>
+            {project.year ? (
+              <span className="project-year">{project.year}</span>
+            ) : null}
+          </div>
+          <p className="project-card-description">{t(project.description)}</p>
+          <div className="project-card-footer">
+            <span className="project-stack">{stackPreview}</span>
+            {project.status ? (
+              <span className="project-status">
+                {t(projectStatusLabels[project.status])}
+              </span>
+            ) : null}
+          </div>
         </div>
       </div>
-      {isDetailsOpen ? (
-        <ProjectDetails
-          project={project}
-          onClose={() => setIsDetailsOpen(false)}
-        />
-      ) : null}
     </article>
   );
 }

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { CVConfig } from "../../types/portfolio";
+import type { CVConfig } from "../../types/types-portfolio";
 import CVButtons from "../ui/CVButtons";
 import { useLanguage } from "../../context/LanguageContext";
 

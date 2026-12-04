@@ -1,5 +1,7 @@
+import { useState } from "react";
 import profilePlaceholder from "../../assets/profile/profile-placeholder.jpg";
-import { cvConfig, socialLinks } from "../../data/portfolio";
+import pixelGlasses from "../../assets/icons/pixel-glasses.png";
+import { cvConfig, socialLinks } from "../../data/data-portfolio";
 import CVButtons from "../ui/CVButtons";
 import { useLanguage } from "../../context/LanguageContext";
 
@@ -71,6 +73,8 @@ function DeveloperVisual() {
 
 function Hero() {
   const { t } = useLanguage();
+  const [showGlasses, setShowGlasses] = useState(false);
+
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-copy">
@@ -123,10 +127,26 @@ function Hero() {
 
       <div className="hero-visual-column">
         <div className="profile-frame">
-          <img
-            src={profilePlaceholder}
-            alt="Placeholder profile portrait for Mohammed El Mimoune Trad Khodja"
-          />
+          <button
+            type="button"
+            className="profile-image-toggle"
+            onClick={() => setShowGlasses((current) => !current)}
+            aria-label={showGlasses ? "Remove glasses" : "Add glasses"}
+            aria-pressed={showGlasses}
+          >
+            <img
+              src={profilePlaceholder}
+              alt="Placeholder profile portrait for Mohammed El Mimoune Trad Khodja"
+            />
+            {showGlasses ? (
+              <img
+                className="glasses-overlay"
+                src={pixelGlasses}
+                alt=""
+                aria-hidden="true"
+              />
+            ) : null}
+          </button>
           <span className="profile-status">
             <span /> Open to possibilities
           </span>

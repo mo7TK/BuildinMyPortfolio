@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
-import { githubConfig, repositories } from "../../data/portfolio";
-import type { Repository } from "../../types/portfolio";
+import { githubConfig, repositories } from "../../data/data-portfolio";
+import type { Repository } from "../../types/types-portfolio";
 import SectionHeading from "../ui/SectionHeading";
 import { useLanguage } from "../../context/LanguageContext";
 

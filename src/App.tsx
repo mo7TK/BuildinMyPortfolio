@@ -1,4 +1,4 @@
-import { navigationItems } from "./data/portfolio";
+import { navigationItems } from "./data/data-portfolio";
 import SiteLayout from "./layout/SiteLayout";
 import Hero from "./components/sections/Hero";
 import About from "./components/sections/About";
@@ -8,7 +8,7 @@ import CVSection from "./components/sections/CVSection";
 import Experience from "./components/sections/Experience";
 import GitHub from "./components/sections/GitHub";
 import Contact from "./components/sections/Contact";
-import { cvConfig } from "./data/portfolio";
+import { cvConfig } from "./data/data-portfolio";
 import "./App.css";
 
 function App() {

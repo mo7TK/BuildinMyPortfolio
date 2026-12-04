@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
-import { skills } from "../../data/portfolio";
-import type { Skill } from "../../types/portfolio";
+import { skills } from "../../data/data-portfolio";
+import type { Skill } from "../../types/types-portfolio";
 import SectionHeading from "../ui/SectionHeading";
 import { useLanguage } from "../../context/LanguageContext";
 

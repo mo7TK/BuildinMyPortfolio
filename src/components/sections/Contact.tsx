@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { contactConfig } from "../../data/portfolio";
-import type { SocialLink } from "../../types/portfolio";
+import { contactConfig } from "../../data/data-portfolio";
+import type { SocialLink } from "../../types/types-portfolio";
 import SocialLinkItem from "../ui/SocialLinkItem";
 import SectionHeading from "../ui/SectionHeading";
 import { useLanguage } from "../../context/LanguageContext";

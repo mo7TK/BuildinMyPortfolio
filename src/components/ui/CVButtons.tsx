@@ -1,4 +1,4 @@
-import type { CVConfig } from "../../types/portfolio";
+import type { CVConfig } from "../../types/types-portfolio";
 
 interface CVButtonsProps {
   config: CVConfig;

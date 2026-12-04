@@ -10,7 +10,7 @@ import type {
   Repository,
   Skill,
   SocialLink,
-} from "../types/portfolio";
+} from "../types/types-portfolio";
 
 export const navigationItems: NavigationItem[] = [
   { label: "Home", href: "#top" },
@@ -71,6 +71,60 @@ export const aboutHighlights: AboutHighlight[] = [
 ];
 
 export const projects: Project[] = [
+  {
+    id: "secret-bookmaker",
+    title: "Secret Bookmaker – Paris sociaux temps réel",
+    description:
+      "PWA multijoueur de paris sociaux entre amis avec cotes dynamiques, votes à l'aveugle et mini-jeux temps réel.",
+    subtitle:
+      "Projet personnel (solo) – PWA multijoueur temps réel de paris sociaux et mini-jeux",
+    longDescription: [
+      "Secret Bookmaker est une Progressive Web App (PWA) full-stack de paris sociaux entre amis, conçue et déployée en solo de l'API jusqu'au VPS de production.",
+      "Les joueurs rejoignent un groupe privé par lien d'invitation, misent leurs Coins virtuels à l'aveugle sur des paris personnalisés à cotes dynamiques, puis assistent ensemble à une salle de révélation synchronisée en temps réel via WebSocket où les cartes se retournent une à une.",
+      "L'application enrichit l'expérience avec un véritable écosystème de mini-jeux et d'interactions : duels 1v1 avec gestion des litiges, roue quotidienne de défis, Boutique Noire de gages individuels ou collectifs, Roulette Russe, Bombe à retardement multijoueur et outils complets de modération UGC.",
+    ],
+    technologies: [
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS v4",
+      "Motion",
+      "PWA",
+      "FastAPI",
+      "SQLAlchemy 2.0",
+      "PostgreSQL 16",
+      "Alembic",
+      "WebSocket",
+      "Docker Compose",
+      "Nginx",
+    ],
+    category: "Jeux",
+    year: 2026,
+    status: "finished",
+    image: "/assets/projects/secret-bookmaker-placeholder.svg",
+    featured: true,
+    keyFeatures: [
+      "Sessions privées par code/lien d’invitation, authentification sans friction (JWT), classement et économie virtuelle (1 000 Coins, faillites et système de RSA)",
+      "Création de paris personnalisés (2 à 4 choix à cotes dynamiques) et votes à l’aveugle",
+      "Salle de révélation dramatique synchronisée en temps réel via WebSocket natif FastAPI avec animations Motion et confettis",
+      "Duels 1v1 avec mise, déclaration de victoire, contestation et arbitrage des litiges",
+      "Mini-jeux sociaux temps réel : Roue quotidienne de défis, Roulette Russe et Bombe à retardement multijoueur",
+      "Boutique Noire : gages individuels (avec paiement de rançon) et gages collectifs bloquant la session",
+      "Panel d’administration de session, modération UGC (signalements, expulsion) et suppression de compte conforme aux exigences stores",
+      "PWA installable avec déduplication des requêtes GET en vol et déploiement Docker Compose + Nginx SSL",
+    ],
+    highlights: [
+      "Backend Python 100% asynchrone : FastAPI + SQLAlchemy 2.0 Async + asyncpg + PostgreSQL 16 + migrations Alembic",
+      "Temps réel natif via WebSocket FastAPI avec proxy Nginx sans buffering et gestion des reconnexions",
+      "Frontend moderne React 19 + Vite + Tailwind CSS v4 + Motion + vite-plugin-pwa",
+      "Déploiement production durci sur VPS : Docker Compose multi-conteneurs, Nginx reverse proxy, SSL Let’s Encrypt, GZip, rate limiting anti-DoS et headers de sécurité",
+    ],
+    challenges: [
+      "Synchronisation fiable d’états multijoueurs temps réel via WebSocket (révélation étape par étape, bombe à retardement, gages bloquants)",
+      "Garantie de la cohérence transactionnelle de l’économie virtuelle en contexte asynchrone (mises, cotes, gains, duels et rançons)",
+      "Configuration Nginx production combinant API REST rate-limitée, WebSockets persistants (WSS) et distribution de la PWA",
+    ],
+  },
   {
     id: "parkora",
     title: "Parkora",
