@@ -5,6 +5,16 @@ import type { Skill } from "../../types/types-portfolio";
 import SectionHeading from "../ui/SectionHeading";
 import { useLanguage } from "../../context/LanguageContext";
 
+const skillCategories = [
+  { title: "Languages", symbol: "</>" },
+  { title: "Frontend", symbol: "◧" },
+  { title: "Backend", symbol: "{ }" },
+  { title: "Mobile", symbol: "▯" },
+  { title: "Databases", symbol: "▤" },
+  { title: "DevOps & Tools", symbol: "⚙" },
+  { title: "Operating Systems", symbol: "⌘" },
+];
+
 function groupSkillsByCategory(skillList: Skill[]) {
   return skillList.reduce<Record<string, Skill[]>>((groups, skill) => {
     const categorySkills = groups[skill.category] ?? [];
@@ -58,30 +68,39 @@ function Skills() {
       </div>
 
       <div className="skills-groups">
-        {Object.entries(skillGroups).map(([category, categorySkills]) => (
-          <div className="skill-group" key={category}>
+        {skillCategories.map(({ title, symbol }, categoryIndex) => (
+          <article
+            className="skill-group"
+            key={title}
+            style={{ "--category-index": categoryIndex } as CSSProperties}
+          >
             <div className="skill-group-heading">
-              <span className="skill-group-marker" aria-hidden="true" />
-              <h3>{t(category)}</h3>
+              <span className="skill-group-number" aria-hidden="true">
+                {String(categoryIndex + 1).padStart(2, "0")}
+              </span>
+              <span className="skill-group-symbol" aria-hidden="true">
+                {symbol}
+              </span>
+              <h3>{t(title)}</h3>
             </div>
-            <div className="skill-card-grid">
-              {categorySkills.map((skill, index) => (
-                <article
-                  className="skill-card"
-                  key={skill.name}
-                  style={{ "--skill-index": index } as CSSProperties}
-                >
-                  <span className="skill-icon" aria-hidden="true">
-                    {skill.icon}
-                  </span>
-                  <div>
-                    <h4>{skill.name}</h4>
-                    {skill.description ? <p>{t(skill.description)}</p> : null}
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
+            <ul className="skill-badges">
+              {(skillGroups[title] ?? []).map((skill) => {
+                const SkillIcon = skill.icon;
+
+                return (
+                  <li className="skill-badge" key={skill.name}>
+                    <SkillIcon
+                      className="skill-icon"
+                      aria-hidden="true"
+                      focusable="false"
+                      style={{ color: skill.brandColor }}
+                    />
+                    <span>{skill.name}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </article>
         ))}
       </div>
     </section>

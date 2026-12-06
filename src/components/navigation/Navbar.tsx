@@ -103,6 +103,7 @@ function Navbar({ items }: NavbarProps) {
     About: language === "fr" ? "À propos" : "About",
     Skills: language === "fr" ? "Compétences" : "Skills",
     Projects: language === "fr" ? "Projets" : "Projects",
+    Education: language === "fr" ? "Formation" : "Education",
     Experience: language === "fr" ? "Expérience" : "Experience",
     GitHub: "GitHub",
     CV: "CV",

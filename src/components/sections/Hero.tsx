@@ -1,8 +1,9 @@
 import { useState } from "react";
+import { FaLinkedin } from "react-icons/fa6";
 import profilePlaceholder from "../../assets/profile/profile-placeholder.jpg";
 import pixelGlasses from "../../assets/icons/pixel-glasses.png";
-import { cvConfig, socialLinks } from "../../data/data-portfolio";
-import CVButtons from "../ui/CVButtons";
+import { contactConfig, socialLinks } from "../../data/data-portfolio";
+import CopyEmailButton from "../ui/CopyEmailButton";
 import { useLanguage } from "../../context/LanguageContext";
 
 function SocialIcon({ name }: { name?: string }) {
@@ -17,9 +18,11 @@ function SocialIcon({ name }: { name?: string }) {
 
   if (name === "linkedin") {
     return (
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M5 8.5V19M5 5.5v.01M10 19v-6a3 3 0 0 1 6 0v6M10 10v9" />
-      </svg>
+      <FaLinkedin
+        aria-hidden="true"
+        focusable="false"
+        style={{ fill: "currentColor", stroke: "none" }}
+      />
     );
   }
 
@@ -93,19 +96,28 @@ function Hero() {
           <a className="button button-primary" href="#projects">
             {t("View Projects")}
           </a>
-          <CVButtons config={cvConfig} />
+          <a className="button button-secondary" href="#cv">
+            {t("View CV")}
+          </a>
         </div>
 
         <div className="hero-socials" aria-label="Social links">
           <span className="social-label">{t("Find me on")}</span>
           {socialLinks.map((link) =>
-            link.href ? (
+            link.label === "Email" ? (
+              <CopyEmailButton
+                key={link.label}
+                email={contactConfig.email}
+                className="social-link"
+                icon={<SocialIcon name={link.icon} />}
+              />
+            ) : link.href ? (
               <a
                 className="social-link"
                 key={link.label}
                 href={link.href}
-                target={link.label === "Email" ? undefined : "_blank"}
-                rel={link.label === "Email" ? undefined : "noreferrer"}
+                target="_blank"
+                rel="noreferrer"
                 aria-label={link.label}
               >
                 <SocialIcon name={link.icon} />
@@ -151,6 +163,7 @@ function Hero() {
             <span /> Open to possibilities
           </span>
         </div>
+        <p className="profile-hint">{t("Tap me for a style upgrade")}</p>
         <DeveloperVisual />
       </div>
     </section>

@@ -14,8 +14,12 @@ const translations: Record<string, string> = {
   "I build modern web applications and software solutions with thoughtful interfaces and dependable foundations.":
     "Je crée des applications web modernes et des solutions logicielles avec des interfaces réfléchies et des bases fiables.",
   "View Projects": "Voir les projets",
+  "View CV": "Voir le CV",
+  "Download CV": "Télécharger le CV",
+  "opens in a new tab": "s'ouvre dans un nouvel onglet",
   "Find me on": "Retrouvez-moi sur",
   "Open to possibilities": "Ouvert aux opportunités",
+  "Tap me for a style upgrade": "Un clic, un nouveau look !",
   "build meaningful products": "construire des produits utiles",
   "connecting ideas...": "connexion des idées...",
   "useful products / thoughtful systems":
@@ -43,12 +47,75 @@ const translations: Record<string, string> = {
     "Des projets conçus pour résoudre de vrais problèmes.",
   "A closer look at the systems and products I have worked on. More detail will be added as each project evolves.":
     "Un aperçu des systèmes et produits sur lesquels j'ai travaillé. Plus de détails seront ajoutés au fil de leur évolution.",
+  "Academic foundations behind my work.":
+    "Les fondations académiques de mon parcours.",
+  "A summary of the academic training that shaped my approach to computer science and software development.":
+    "Un aperçu de la formation académique qui a façonné ma démarche en informatique et en développement logiciel.",
+  "Year 1 - Expert Master's in Full-Stack Development":
+    "Mastère 1 Expert Développement Fullstack",
+  "Master's Degree in Computer Science – Software Engineering":
+    "Master en informatique – Génie Logiciel",
+  "Bachelor's Degree in Computer Science – Computer Systems":
+    "Licence en informatique – Systèmes Informatiques",
+  "University of Bejaia": "Université de Béjaïa",
+  "Degree obtained": "Diplôme obtenu",
+  "Training focused on the design and development of full-stack applications, covering the entire software lifecycle from requirements analysis through architecture, development and deployment.":
+    "Formation axée sur la conception et le développement d'applications Full Stack, couvrant l'ensemble du cycle de vie logiciel, de l'analyse des besoins à l'architecture, au développement et au déploiement.",
+  "Design of modern web applications, frontend and backend development, REST APIs and software architectures.":
+    "Conception d'applications web modernes, développement frontend et backend, API REST et architectures logicielles.",
+  "Advanced study of SQL and NoSQL databases, Agile / Scrum methodologies, software quality and DevOps practices.":
+    "Approfondissement des bases de données SQL et NoSQL, des méthodologies Agile / Scrum, de la qualité logicielle et des pratiques DevOps.",
+  "Specialized training in software engineering: requirements analysis, modeling, architecture design and software systems development.":
+    "Formation spécialisée en ingénierie logicielle : analyse des besoins, modélisation, conception d'architectures et développement de systèmes logiciels.",
+  "Advanced study of design methods, software architecture, advanced programming and application lifecycle management.":
+    "Approfondissement des méthodes de conception, de l'architecture logicielle, de la programmation avancée et de la gestion du cycle de vie des applications.",
+  "Final-year internship at the Béjaïa Port Authority (EPB), completed with excellent feedback.":
+    "Stage de fin d'études à l'Entreprise Portuaire de Béjaïa (EPB), validé avec d'excellents retours.",
+  "General computer science training focused on programming fundamentals, algorithms, operating systems, networking and data management.":
+    "Formation généraliste en informatique, axée sur les fondamentaux de la programmation, l'algorithmique, les systèmes d'exploitation, les réseaux et la gestion des données.",
+  "Strong foundations in algorithms, programming, data structures and database design.":
+    "Acquisition de solides bases en algorithmique, programmation, structures de données et conception de bases de données.",
+  "Company internship at Sonatrach (TRC), introducing network infrastructure, communication equipment and routing mechanisms.":
+    "Stage en entreprise chez Sonatrach (TRC), avec une découverte des infrastructures réseaux, des équipements de communication et des mécanismes de routage.",
+  "Software Engineering": "Génie logiciel",
+  "Full-Stack Development": "Développement Full Stack",
+  "Software Architecture": "Architecture logicielle",
+  "Project Management": "Gestion de projet",
+  "UML Design": "Conception UML",
+  "Software Development": "Développement logiciel",
+  "Systems Engineering": "Ingénierie des systèmes",
+  Algorithms: "Algorithmique",
+  Programming: "Programmation",
+  "Computer Systems": "Systèmes informatiques",
+  Networks: "Réseaux",
+  Routing: "Routage",
+  Domains: "Domaines",
+  Tools: "Outils",
+  "Education milestones will appear here as they are added.":
+    "Les étapes de ma formation apparaîtront ici au fur et à mesure.",
+  "Learn more": "En savoir plus",
   "Learning, building, moving forward.": "Apprendre, construire, avancer.",
   "An evolving timeline of the academic foundations behind my work. Professional experience can be added here as it becomes part of the story.":
     "Une chronologie évolutive des fondations académiques de mon travail. L'expérience professionnelle pourra être ajoutée ici au fil du temps.",
   "Development milestones will appear here as they are added.":
     "Les étapes de mon parcours apparaîtront ici au fur et à mesure.",
   "Explore the code behind the work.": "Explorez le code derrière ces projets.",
+  "GitHub contribution activity": "Activité de contributions GitHub",
+  "GitHub contributions for this year":
+    "Contributions GitHub de cette année",
+  "GitHub contributions could not be loaded.":
+    "Les contributions GitHub n'ont pas pu être chargées.",
+  "Loading contributions...": "Chargement des contributions...",
+  Loading: "Chargement",
+  Unavailable: "Indisponible",
+  connected: "connecté",
+  "Less to more": "De moins à plus",
+  Less: "Moins",
+  More: "Plus",
+  Mon: "Lun",
+  Wed: "Mer",
+  Fri: "Ven",
+  "Visit GitHub profile": "Voir le profil GitHub",
   "GitHub is where my experiments, projects and continued learning can take shape. Add the profile details below when they are ready to share.":
     "GitHub est l'espace où prennent forme mes expériences, mes projets et mon apprentissage continu. Les détails du profil seront ajoutés lorsqu'ils seront prêts à être partagés.",
   "GitHub profile link placeholder": "Lien du profil GitHub à ajouter",
@@ -66,6 +133,8 @@ const translations: Record<string, string> = {
   "I am open to thoughtful conversations about software, digital products and the problems they can solve. Reach out through the channel that works best for you.":
     "Je suis ouvert aux échanges autour des logiciels, des produits numériques et des problèmes qu'ils peuvent résoudre. Contactez-moi par le canal qui vous convient le mieux.",
   "Email address placeholder": "Adresse e-mail à ajouter",
+  "Copy email address": "Copier l'adresse e-mail",
+  Copied: "Copié",
   "Choose a channel to start the conversation.":
     "Choisissez un canal pour commencer la conversation.",
   "View details": "Voir les détails",
@@ -95,9 +164,13 @@ const translations: Record<string, string> = {
   "Date to be added": "Date à ajouter",
   Present: "Présent",
   education: "formation",
+  Languages: "Langages",
   Frontend: "Frontend",
-  "Core development": "Développement principal",
-  "Build tooling": "Outils de build",
+  Backend: "Backend",
+  Mobile: "Mobile",
+  Databases: "Bases de données",
+  "DevOps & Tools": "DevOps et outils",
+  "Operating Systems": "Systèmes d'exploitation",
   "Computer vision / Mobile": "Vision par ordinateur / Mobile",
   "Education platform": "Plateforme éducative",
   "Building component-based interfaces for modern web applications.":
@@ -110,6 +183,62 @@ const translations: Record<string, string> = {
     "Soutenir un flux de développement rapide et ciblé.",
   "An intelligent parking availability detection system.":
     "Un système intelligent de détection des places de stationnement disponibles.",
+  "Parkora – Intelligent Parking Management System":
+    "Parkora – Système intelligent de gestion du stationnement",
+  "An intelligent parking management system that automates parking-space detection and occupancy monitoring.":
+    "Un système intelligent de gestion du stationnement qui automatise la détection des places et le suivi de leur occupation.",
+  "Final-year project (team of two) – Computer vision-based smart parking system":
+    "Projet de fin d'études (en binôme) – Système de stationnement intelligent basé sur la vision par ordinateur",
+  "Parkora is a full-stack intelligent parking management solution designed to automate parking-space detection and simplify occupancy monitoring through computer vision.":
+    "Parkora est une solution full-stack de gestion intelligente du stationnement, conçue pour automatiser la détection des places disponibles et faciliter leur suivi grâce à la vision par ordinateur.",
+  "The system processes camera feeds to analyze parking-space occupancy using YOLOv8. Detection results are transmitted to the backend to update parking availability information and make it accessible through the application's different interfaces.":
+    "Le système exploite les flux vidéo de caméras pour analyser l'occupation des places de stationnement à l'aide de YOLOv8. Les résultats de détection sont transmis au backend afin de mettre à jour les informations de disponibilité et de les rendre accessibles aux différentes interfaces de l'application.",
+  "The solution consists of two complementary interfaces: a mobile application that allows users to locate parking areas, check availability on a map and view detailed parking layouts; and a web-based management dashboard that provides parking operators with a centralized view of occupancy, camera feeds and usage statistics.":
+    "La solution s'articule autour de deux interfaces complémentaires : une application mobile permettant aux utilisateurs de localiser les parkings, consulter leur disponibilité sur une carte et visualiser le plan détaillé des places ; et une interface web destinée aux gestionnaires, offrant une vue centralisée sur l'occupation du parking, les flux des caméras et les statistiques de fréquentation.",
+  "Smart Parking / Computer Vision / Full Stack Development":
+    "Stationnement intelligent / Vision par ordinateur / Développement full-stack",
+  "Automatically detecting parking-space availability from camera feeds.":
+    "Détecter automatiquement la disponibilité des places de stationnement à partir des flux des caméras.",
+  "A YOLOv8-based system that analyzes parking occupancy and provides the results through a backend and complementary user interfaces.":
+    "Un système basé sur YOLOv8 qui analyse l'occupation du parking et transmet les résultats via un backend et des interfaces utilisateur complémentaires.",
+  "Camera feeds are analyzed to detect occupancy, detection results are sent to the backend and availability information is exposed to the mobile and web interfaces.":
+    "Les flux des caméras sont analysés pour détecter l'occupation, les résultats sont envoyés au backend et les informations de disponibilité sont mises à disposition des interfaces mobile et web.",
+  "Automatic vehicle detection and parking-space occupancy analysis from camera feeds using YOLOv8.":
+    "Détection automatique des véhicules et analyse de l'occupation des places à partir des flux vidéo des caméras avec YOLOv8.",
+  "Parking availability monitoring with a distinction between free and occupied spaces.":
+    "Suivi de la disponibilité des places avec distinction entre places libres et occupées.",
+  "Mobile application featuring an interactive map to locate parking areas and check availability.":
+    "Application mobile avec carte interactive permettant de localiser les parkings et consulter leur disponibilité.",
+  "Detailed parking layout displaying individual spaces and their occupancy status.":
+    "Plan détaillé du parking affichant individuellement les places et leur état d'occupation.",
+  "Live camera feed interface with visual overlays showing detection results.":
+    "Visualisation des flux caméra en direct avec superposition des résultats de détection.",
+  "Management dashboard displaying occupancy indicators, statistics and parking information.":
+    "Tableau de bord gestionnaire présentant les indicateurs d'occupation, les statistiques et les informations du parking.",
+  "Reservation management and monitoring through the management interface.":
+    "Gestion et suivi des réservations depuis l'interface de gestion.",
+  "Integration of a computer vision system based on Python and YOLOv8 to automate parking-space occupancy detection.":
+    "Intégration d'un système de vision par ordinateur basé sur Python et YOLOv8 pour automatiser la détection de l'occupation des places.",
+  "Full-stack architecture connecting video processing, a FastAPI backend, MongoDB database and multiple user interfaces.":
+    "Architecture full-stack reliant le traitement vidéo, une API backend FastAPI, une base de données MongoDB et plusieurs interfaces utilisateur.",
+  "Real-time communication using WebSockets to transmit information between system components.":
+    "Communication temps réel via WebSockets pour la transmission des informations entre les composants du système.",
+  "Cross-platform mobile application developed with React Native, Expo and TypeScript.":
+    "Développement d'une application mobile multiplateforme avec React Native, Expo et TypeScript.",
+  "Web-based management interface developed with React, Vite and TypeScript.":
+    "Développement d'une interface web de gestion avec React, Vite et TypeScript.",
+  "Unified solution combining intelligent detection, data visualization and parking management within a single ecosystem.":
+    "Conception d'une solution réunissant détection intelligente, visualisation des données et gestion du stationnement au sein d'un même écosystème.",
+  "Reliably detecting parking-space occupancy from camera images and associating detected vehicles with their corresponding spaces.":
+    "Détection fiable de l'occupation des places à partir des images des caméras et association des véhicules aux emplacements correspondants.",
+  "Maintaining consistent transmission of detection results between the video-processing system, backend and user interfaces.":
+    "Transmission cohérente des résultats de détection entre le système de traitement vidéo, le backend et les interfaces utilisateur.",
+  "Updating availability information to keep the parking occupancy representation current.":
+    "Actualisation des disponibilités afin de maintenir une représentation à jour de l'occupation du parking.",
+  "Integrating multiple technologies and independent components into a coherent architecture.":
+    "Intégration de plusieurs technologies et composants indépendants dans une architecture cohérente.",
+  "Displaying camera feeds, detection results and parking availability indicators simultaneously in the management interface.":
+    "Visualisation simultanée des flux vidéo, des détections et des indicateurs de disponibilité dans l'interface de gestion.",
   "A platform designed to help Algerian students access previous exams and educational resources.":
     "Une plateforme conçue pour aider les étudiants algériens à accéder aux anciens examens et aux ressources éducatives.",
   "Detecting parking space availability from a camera feed.":

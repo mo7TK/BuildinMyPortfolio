@@ -40,7 +40,7 @@ function ProjectCard({ project, index, onOpen }: ProjectCardProps) {
                 onClick={onOpen}
                 aria-haspopup="dialog"
               >
-                {project.title}
+                {t(project.title)}
               </button>
             </h3>
             {project.year ? (

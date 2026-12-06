@@ -1,4 +1,6 @@
+import { FaLinkedin } from "react-icons/fa6";
 import type { SocialLink } from "../../types/types-portfolio";
+import CopyEmailButton from "./CopyEmailButton";
 
 interface SocialLinkItemProps {
   link: SocialLink;
@@ -16,9 +18,11 @@ function SocialIcon({ name }: { name?: string }) {
 
   if (name === "linkedin") {
     return (
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M5 8.5V19M5 5.5v.01M10 19v-6a3 3 0 0 1 6 0v6M10 10v9" />
-      </svg>
+      <FaLinkedin
+        aria-hidden="true"
+        focusable="false"
+        style={{ fill: "currentColor", stroke: "none" }}
+      />
     );
   }
 
@@ -30,6 +34,16 @@ function SocialIcon({ name }: { name?: string }) {
 }
 
 function SocialLinkItem({ link }: SocialLinkItemProps) {
+  if (link.href.startsWith("mailto:")) {
+    return (
+      <CopyEmailButton
+        email={link.href.slice("mailto:".length)}
+        className="social-link"
+        icon={<SocialIcon name={link.icon} />}
+      />
+    );
+  }
+
   if (!link.href) {
     return (
       <span
@@ -42,14 +56,12 @@ function SocialLinkItem({ link }: SocialLinkItemProps) {
     );
   }
 
-  const isEmail = link.href.startsWith("mailto:");
-
   return (
     <a
       className="social-link"
       href={link.href}
-      target={isEmail ? undefined : "_blank"}
-      rel={isEmail ? undefined : "noreferrer"}
+      target="_blank"
+      rel="noreferrer"
       aria-label={link.label}
     >
       <SocialIcon name={link.icon} />

@@ -1,9 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import type { CSSProperties } from "react";
-import { githubConfig, repositories } from "../../data/data-portfolio";
-import type { Repository } from "../../types/types-portfolio";
+import { githubConfig } from "../../data/data-portfolio";
 import SectionHeading from "../ui/SectionHeading";
 import { useLanguage } from "../../context/LanguageContext";
+
+interface Contribution {
+  date: string;
+  count: number;
+  level: number;
+}
 
 function GitHubIcon() {
   return (
@@ -13,65 +17,13 @@ function GitHubIcon() {
   );
 }
 
-function RepositoryCard({
-  repository,
-  index,
-}: {
-  repository: Repository;
-  index: number;
-}) {
-  return (
-    <article
-      className="repository-card"
-      style={{ "--repository-index": index } as CSSProperties}
-    >
-      <div className="repository-card-topline">
-        <GitHubIcon />
-        {repository.primaryLanguage ? (
-          <span>{repository.primaryLanguage}</span>
-        ) : null}
-      </div>
-      <h3>{repository.name}</h3>
-      <p>{repository.description}</p>
-      {repository.technologies?.length ? (
-        <ul
-          className="repository-tags"
-          aria-label={`${repository.name} technologies`}
-        >
-          {repository.technologies.map((technology) => (
-            <li key={technology}>{technology}</li>
-          ))}
-        </ul>
-      ) : null}
-      {repository.stars !== undefined || repository.forks !== undefined ? (
-        <div className="repository-stats">
-          {repository.stars !== undefined ? (
-            <span>Stars {repository.stars}</span>
-          ) : null}
-          {repository.forks !== undefined ? (
-            <span>Forks {repository.forks}</span>
-          ) : null}
-        </div>
-      ) : null}
-      {repository.githubUrl ? (
-        <a
-          className="text-link"
-          href={repository.githubUrl}
-          target="_blank"
-          rel="noreferrer"
-          aria-label={`Open ${repository.name} on GitHub`}
-        >
-          View repository ↗
-        </a>
-      ) : null}
-    </article>
-  );
-}
-
 function GitHub() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
   const [isVisible, setIsVisible] = useState(false);
+  const [contributions, setContributions] = useState<Contribution[]>([]);
+  const [loadError, setLoadError] = useState(false);
+  const year = new Date().getFullYear();
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -89,6 +41,60 @@ function GitHub() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const controller = new AbortController();
+
+    const loadContributions = async () => {
+      try {
+        const response = await fetch(
+          `https://github-contributions-api.jogruber.de/v4/${githubConfig.username}?y=${year}`,
+          { signal: controller.signal, cache: "no-store" },
+        );
+        if (!response.ok) {
+          throw new Error(`Contribution API returned ${response.status}`);
+        }
+
+        const data = (await response.json()) as {
+          contributions: Contribution[];
+        };
+        setContributions(data.contributions);
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+        console.error("Unable to load GitHub contributions", error);
+        setLoadError(true);
+      }
+    };
+
+    void loadContributions();
+    return () => controller.abort();
+  }, [year]);
+
+  const firstDayOffset = contributions.length
+    ? new Date(`${contributions[0].date}T12:00:00`).getDay()
+    : new Date(year, 0, 1).getDay();
+  const gridCellCount =
+    Math.ceil((firstDayOffset + contributions.length) / 7) * 7;
+  const calendarDays: Array<Contribution | null> = [
+    ...Array.from({ length: firstDayOffset }, () => null),
+    ...contributions,
+    ...Array.from(
+      { length: Math.max(0, gridCellCount - firstDayOffset - contributions.length) },
+      () => null,
+    ),
+  ];
+  const monthLabels: Array<{ label: string; week: number; month: number }> = [];
+  contributions.forEach((contribution, index) => {
+    const date = new Date(`${contribution.date}T12:00:00`);
+    const month = date.getMonth();
+    if (monthLabels[monthLabels.length - 1]?.month === month) return;
+
+    monthLabels.push({
+      label: date.toLocaleDateString(language, { month: "short" }),
+      week: Math.floor((firstDayOffset + index) / 7) + 1,
+      month,
+    });
+  });
+
   return (
     <section
       ref={sectionRef}
@@ -97,29 +103,24 @@ function GitHub() {
       aria-labelledby="github-title"
     >
       <div className="github-copy">
-        <div className="github-heading-row">
-          <span className="github-icon-large">
-            <GitHubIcon />
-          </span>
-          <p className="eyebrow">05 / Developer activity</p>
-        </div>
         <SectionHeading
-          eyebrow="05 / Developer activity"
-          title={t("Explore the code behind the work.")}
+          eyebrow="06 / Developer activity"
+          title={t("GitHub contribution activity")}
           titleId="github-title"
           description={t(
-            "GitHub is where my experiments, projects and continued learning can take shape. Add the profile details below when they are ready to share.",
+            "My GitHub contribution activity for this year.",
           )}
         />
         {githubConfig.profileUrl ? (
           <a
-            className="button button-primary"
+            className="button button-primary github-profile-button"
             href={githubConfig.profileUrl}
             target="_blank"
             rel="noreferrer"
             aria-label={`Open ${githubConfig.displayName ?? githubConfig.username} GitHub profile`}
           >
-            Visit GitHub profile ↗
+            {t("Visit GitHub profile")}
+            <GitHubIcon />
           </a>
         ) : (
           <span className="github-placeholder-note">
@@ -130,36 +131,78 @@ function GitHub() {
 
       <div
         className="github-activity-panel"
-        aria-label="GitHub activity visualization placeholder"
+        aria-label={t("GitHub contribution activity")}
       >
         <div className="activity-panel-header">
-          <span className="activity-prompt">$</span>
-          <span>github_activity</span>
-          <span className="activity-status">{t("not connected")}</span>
+          <span className="activity-status">
+            {loadError
+              ? t("Unavailable")
+              : contributions.length
+                ? t("connected")
+                : t("Loading")}
+          </span>
         </div>
-        <div className="activity-grid" aria-hidden="true">
-          {Array.from({ length: 48 }, (_, index) => (
-            <span className="activity-cell" key={index} />
-          ))}
-        </div>
-        <p className="activity-placeholder">
-          {t(
-            "Contribution activity will appear after a GitHub profile is configured.",
-          )}
-        </p>
+        {loadError ? (
+          <p className="activity-placeholder">
+            {t("GitHub contributions could not be loaded.")}
+          </p>
+        ) : contributions.length ? (
+          <div className="contribution-calendar">
+            <div className="activity-month-labels" aria-hidden="true">
+              {monthLabels.map(({ label, week }) => (
+                <span key={label} style={{ gridColumnStart: week }}>
+                  {label}
+                </span>
+              ))}
+            </div>
+            <div className="activity-chart-body">
+              <div className="activity-weekday-labels" aria-hidden="true">
+                <span />
+                <span>{t("Mon")}</span>
+                <span />
+                <span>{t("Wed")}</span>
+                <span />
+                <span>{t("Fri")}</span>
+                <span />
+              </div>
+              <div
+                className="activity-grid"
+                role="img"
+                aria-label={t("GitHub contributions for this year")}
+              >
+                {calendarDays.map((contribution, index) =>
+                  contribution ? (
+                    <span
+                      className={`activity-cell activity-level-${contribution.level}`}
+                      key={contribution.date}
+                      title={`${contribution.date}: ${contribution.count}`}
+                    />
+                  ) : (
+                    <span
+                      className="activity-cell activity-cell-empty"
+                      key={`empty-${index}`}
+                    />
+                  ),
+                )}
+              </div>
+            </div>
+            <div className="activity-calendar-footer">
+              <div className="activity-legend" aria-label={t("Less to more")}>
+                <span>{t("Less")}</span>
+                {Array.from({ length: 5 }, (_, level) => (
+                  <span
+                    className={`activity-cell activity-level-${level}`}
+                    key={level}
+                  />
+                ))}
+                <span>{t("More")}</span>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <p className="activity-placeholder">{t("Loading contributions...")}</p>
+        )}
       </div>
-
-      {repositories.length ? (
-        <div className="repository-grid" aria-label="GitHub repositories">
-          {repositories.map((repository, index) => (
-            <RepositoryCard
-              repository={repository}
-              index={index}
-              key={repository.name}
-            />
-          ))}
-        </div>
-      ) : null}
     </section>
   );
 }

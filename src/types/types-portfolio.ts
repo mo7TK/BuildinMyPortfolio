@@ -1,3 +1,5 @@
+import type { IconType } from "react-icons";
+
 export type ProjectStatus = "production" | "finished" | "in-progress";
 
 export interface Project {
@@ -30,7 +32,8 @@ export interface Project {
 export interface Skill {
   name: string;
   category: string;
-  icon: string;
+  icon: IconType;
+  brandColor: string;
   description?: string;
 }
 
@@ -52,7 +55,11 @@ export interface Education {
   location?: string;
   startDate?: string;
   endDate?: string;
+  status?: "in-progress" | "completed";
   description?: string;
+  highlights?: string[];
+  domains?: string[];
+  logo?: string;
   category: "education";
   technologies?: string[];
   link?: string;

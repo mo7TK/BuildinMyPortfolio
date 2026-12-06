@@ -56,7 +56,7 @@ function CVSection({ config }: CVSectionProps) {
         )}
       </div>
       <div className="cv-copy">
-        <p className="eyebrow">06 / Curriculum vitae</p>
+        <p className="eyebrow">07 / Curriculum vitae</p>
         <h2 id="cv-title">{t("A closer look at my development journey.")}</h2>
         <p>
           {t(

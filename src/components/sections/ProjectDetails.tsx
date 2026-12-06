@@ -188,7 +188,7 @@ function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
             </div>
           ) : null}
           <div className="project-dialog-body">
-            <h2 id={`${project.id}-details-title`}>{project.title}</h2>
+            <h2 id={`${project.id}-details-title`}>{t(project.title)}</h2>
             {project.subtitle ? (
               <p className="project-dialog-subtitle">{t(project.subtitle)}</p>
             ) : null}

@@ -1,4 +1,5 @@
 import type { CVConfig } from "../../types/types-portfolio";
+import { useLanguage } from "../../context/LanguageContext";
 
 interface CVButtonsProps {
   config: CVConfig;
@@ -11,6 +12,8 @@ function CVButtons({
   showDownload = true,
   className = "",
 }: CVButtonsProps) {
+  const { t } = useLanguage();
+
   return (
     <div className={`cv-buttons ${className}`}>
       <a
@@ -18,18 +21,18 @@ function CVButtons({
         href={config.filePath}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`${config.title} - opens in a new tab`}
+        aria-label={`${config.title} - ${t("opens in a new tab")}`}
       >
-        View CV <span aria-hidden="true">↗</span>
+        {t("View CV")}
       </a>
       {showDownload ? (
         <a
           className="button button-ghost"
           href={config.filePath}
           download={config.downloadFileName}
-          aria-label={`Download ${config.title}`}
+          aria-label={`${t("Download CV")}: ${config.title}`}
         >
-          Download CV <span aria-hidden="true">↓</span>
+          {t("Download CV")}
         </a>
       ) : null}
     </div>

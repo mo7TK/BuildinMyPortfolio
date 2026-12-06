@@ -44,21 +44,13 @@ function Contact() {
     >
       <div className="contact-copy">
         <SectionHeading
-          eyebrow="07 / Contact"
+          eyebrow="08 / Contact"
           title={t("Have an idea worth building?")}
           titleId="contact-title"
           description={t(
             "I am open to thoughtful conversations about software, digital products and the problems they can solve. Reach out through the channel that works best for you.",
           )}
         />
-        <div className="contact-email-cta">
-          <span className="contact-prompt">$</span>
-          {contactConfig.email ? (
-            <a href={`mailto:${contactConfig.email}`}>{contactConfig.email}</a>
-          ) : (
-            <span>{t("Email address placeholder")}</span>
-          )}
-        </div>
       </div>
       <div className="contact-panel" aria-label="Contact options">
         <div className="contact-panel-header">

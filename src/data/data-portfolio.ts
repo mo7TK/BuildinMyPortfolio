@@ -11,12 +11,37 @@ import type {
   Skill,
   SocialLink,
 } from "../types/types-portfolio";
+import { FaDatabase, FaJava, FaWindows } from "react-icons/fa6";
+import {
+  SiExpo,
+  SiExpress,
+  SiFastapi,
+  SiGit,
+  SiGithub,
+  SiGitlab,
+  SiJavascript,
+  SiLinux,
+  SiMongodb,
+  SiMysql,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiPhp,
+  SiPostgresql,
+  SiPostman,
+  SiPython,
+  SiReact,
+  SiTailwindcss,
+  SiTypescript,
+  SiVite,
+  SiWordpress,
+} from "react-icons/si";
 
 export const navigationItems: NavigationItem[] = [
   { label: "Home", href: "#top" },
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
+  { label: "Education", href: "#education" },
   { label: "Experience", href: "#experience" },
   { label: "GitHub", href: "#activity" },
   { label: "CV", href: "#cv" },
@@ -31,23 +56,24 @@ export const cvConfig: CVConfig = {
 };
 
 export const githubConfig: GitHubConfig = {
-  username: "",
-  profileUrl: "",
+  username: "mo7TK",
+  displayName: "Mohammed El Mimoune Trad Khodja",
+  profileUrl: "https://github.com/mo7TK",
 };
 
 export const repositories: Repository[] = [];
 
-export const socialLinks: SocialLink[] = [
-  { label: "GitHub", href: "", icon: "github" },
-  { label: "LinkedIn", href: "", icon: "linkedin" },
-  { label: "Email", href: "", icon: "email" },
-];
-
 export const contactConfig: ContactConfig = {
-  email: "",
-  linkedinUrl: "",
-  githubUrl: "",
+  email: "tradkhodja.mohammed1@gmail.com",
+  linkedinUrl: "https://www.linkedin.com/in/mimoune-trad-khodja/",
+  githubUrl: githubConfig.profileUrl,
 };
+
+export const socialLinks: SocialLink[] = [
+  { label: "GitHub", href: "https://github.com/mo7TK", icon: "github" },
+  { label: "LinkedIn", href: contactConfig.linkedinUrl, icon: "linkedin" },
+  { label: "Email", href: `mailto:${contactConfig.email}`, icon: "email" },
+];
 
 export const aboutHighlights: AboutHighlight[] = [
   {
@@ -127,19 +153,61 @@ export const projects: Project[] = [
   },
   {
     id: "parkora",
-    title: "Parkora",
-    description: "An intelligent parking availability detection system.",
-    detailedDescription:
-      "Parkora uses a camera to analyze a parking area and detect the availability of parking spaces with computer vision. The system communicates real-time parking information to a mobile application.",
-    technologies: ["Python", "YOLOv8", "OpenCV", "React Native"],
-    category: "Computer vision / Mobile",
-    image: "/assets/projects/parkora-placeholder.svg",
+    title: "Parkora – Intelligent Parking Management System",
+    description:
+      "An intelligent parking management system that automates parking-space detection and occupancy monitoring.",
+    subtitle:
+      "Final-year project (team of two) – Computer vision-based smart parking system",
+    longDescription: [
+      "Parkora is a full-stack intelligent parking management solution designed to automate parking-space detection and simplify occupancy monitoring through computer vision.",
+      "The system processes camera feeds to analyze parking-space occupancy using YOLOv8. Detection results are transmitted to the backend to update parking availability information and make it accessible through the application's different interfaces.",
+      "The solution consists of two complementary interfaces: a mobile application that allows users to locate parking areas, check availability on a map and view detailed parking layouts; and a web-based management dashboard that provides parking operators with a centralized view of occupancy, camera feeds and usage statistics.",
+    ],
+    technologies: [
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "React",
+      "Vite",
+      "Python",
+      "FastAPI",
+      "YOLOv8",
+      "MongoDB",
+      "WebSockets",
+    ],
+    category: "Smart Parking / Computer Vision / Full Stack Development",
+    image: "/assets/projects/parkora-portfolio.png",
     featured: true,
-    problem: "Detecting parking space availability from a camera feed.",
+    problem:
+      "Automatically detecting parking-space availability from camera feeds.",
     solution:
-      "A computer-vision-based system that analyzes the parking area and communicates availability to a mobile application.",
+      "A YOLOv8-based system that analyzes parking occupancy and provides the results through a backend and complementary user interfaces.",
     howItWorks:
-      "A camera analyzes the parking area, while the detection system identifies available spaces and sends the information to the mobile app.",
+      "Camera feeds are analyzed to detect occupancy, detection results are sent to the backend and availability information is exposed to the mobile and web interfaces.",
+    keyFeatures: [
+      "Automatic vehicle detection and parking-space occupancy analysis from camera feeds using YOLOv8.",
+      "Parking availability monitoring with a distinction between free and occupied spaces.",
+      "Mobile application featuring an interactive map to locate parking areas and check availability.",
+      "Detailed parking layout displaying individual spaces and their occupancy status.",
+      "Live camera feed interface with visual overlays showing detection results.",
+      "Management dashboard displaying occupancy indicators, statistics and parking information.",
+      "Reservation management and monitoring through the management interface.",
+    ],
+    highlights: [
+      "Integration of a computer vision system based on Python and YOLOv8 to automate parking-space occupancy detection.",
+      "Full-stack architecture connecting video processing, a FastAPI backend, MongoDB database and multiple user interfaces.",
+      "Real-time communication using WebSockets to transmit information between system components.",
+      "Cross-platform mobile application developed with React Native, Expo and TypeScript.",
+      "Web-based management interface developed with React, Vite and TypeScript.",
+      "Unified solution combining intelligent detection, data visualization and parking management within a single ecosystem.",
+    ],
+    challenges: [
+      "Reliably detecting parking-space occupancy from camera images and associating detected vehicles with their corresponding spaces.",
+      "Maintaining consistent transmission of detection results between the video-processing system, backend and user interfaces.",
+      "Updating availability information to keep the parking occupancy representation current.",
+      "Integrating multiple technologies and independent components into a coherent architecture.",
+      "Displaying camera feeds, detection results and parking availability indicators simultaneously in the management interface.",
+    ],
   },
   {
     id: "webedu",
@@ -155,44 +223,258 @@ export const projects: Project[] = [
 ];
 export const skills: Skill[] = [
   {
-    name: "React",
-    category: "Frontend",
-    icon: "R",
-    description:
-      "Building component-based interfaces for modern web applications.",
-  },
-  {
     name: "JavaScript",
-    category: "Core development",
-    icon: "JS",
+    category: "Languages",
+    icon: SiJavascript,
+    brandColor: "#f7df1e",
     description:
       "Writing the behavior and logic that bring applications to life.",
   },
   {
     name: "TypeScript",
-    category: "Core development",
-    icon: "TS",
+    category: "Languages",
+    icon: SiTypescript,
+    brandColor: "#3178c6",
     description:
       "Structuring code with clear, maintainable types and contracts.",
   },
   {
+    name: "Java",
+    category: "Languages",
+    icon: FaJava,
+    brandColor: "#ed8b00",
+  },
+  {
+    name: "PHP",
+    category: "Languages",
+    icon: SiPhp,
+    brandColor: "#777bb4",
+  },
+  {
+    name: "Python",
+    category: "Languages",
+    icon: SiPython,
+    brandColor: "#3776ab",
+  },
+  {
+    name: "SQL",
+    category: "Languages",
+    icon: FaDatabase,
+    brandColor: "#4479a1",
+  },
+  {
+    name: "React.js",
+    category: "Frontend",
+    icon: SiReact,
+    brandColor: "#61dafb",
+    description:
+      "Building component-based interfaces for modern web applications.",
+  },
+  {
+    name: "Next.js",
+    category: "Frontend",
+    icon: SiNextdotjs,
+    brandColor: "var(--color-ink)",
+  },
+  {
+    name: "Tailwind CSS",
+    category: "Frontend",
+    icon: SiTailwindcss,
+    brandColor: "#38bdf8",
+  },
+  {
+    name: "Node.js",
+    category: "Backend",
+    icon: SiNodedotjs,
+    brandColor: "#339933",
+  },
+  {
+    name: "FastAPI",
+    category: "Backend",
+    icon: SiFastapi,
+    brandColor: "#009688",
+  },
+  {
+    name: "Express.js",
+    category: "Backend",
+    icon: SiExpress,
+    brandColor: "var(--color-ink)",
+  },
+  {
+    name: "React Native",
+    category: "Mobile",
+    icon: SiReact,
+    brandColor: "#61dafb",
+  },
+  {
+    name: "NativeWind",
+    category: "Mobile",
+    icon: SiTailwindcss,
+    brandColor: "#38bdf8",
+  },
+  {
+    name: "Expo",
+    category: "Mobile",
+    icon: SiExpo,
+    brandColor: "var(--color-ink)",
+  },
+  {
+    name: "PostgreSQL",
+    category: "Databases",
+    icon: SiPostgresql,
+    brandColor: "#4169e1",
+  },
+  {
+    name: "MySQL",
+    category: "Databases",
+    icon: SiMysql,
+    brandColor: "#4479a1",
+  },
+  {
+    name: "MongoDB",
+    category: "Databases",
+    icon: SiMongodb,
+    brandColor: "#47a248",
+  },
+  {
+    name: "Git",
+    category: "DevOps & Tools",
+    icon: SiGit,
+    brandColor: "#f05032",
+  },
+  {
+    name: "GitHub",
+    category: "DevOps & Tools",
+    icon: SiGithub,
+    brandColor: "var(--color-ink)",
+  },
+  {
+    name: "GitLab",
+    category: "DevOps & Tools",
+    icon: SiGitlab,
+    brandColor: "#fc6d26",
+  },
+  {
+    name: "Postman",
+    category: "DevOps & Tools",
+    icon: SiPostman,
+    brandColor: "#ff6c37",
+  },
+  {
+    name: "WordPress",
+    category: "DevOps & Tools",
+    icon: SiWordpress,
+    brandColor: "#21759b",
+  },
+  {
     name: "Vite",
-    category: "Build tooling",
-    icon: "V",
+    category: "DevOps & Tools",
+    icon: SiVite,
+    brandColor: "#646cff",
     description: "Supporting a fast and focused development workflow.",
+  },
+  {
+    name: "Linux",
+    category: "Operating Systems",
+    icon: SiLinux,
+    brandColor: "#fcc624",
+  },
+  {
+    name: "Windows",
+    category: "Operating Systems",
+    icon: FaWindows,
+    brandColor: "#0078d4",
   },
 ];
 export const education: Education[] = [
   {
-    title: "Licence in Informatique / Systèmes Informatiques",
-    category: "education",
+    title: "Year 1 - Expert Master's in Full-Stack Development",
+    organization: "Ynov Lille",
     description:
-      "Academic background in computer science and software development.",
+      "Training focused on the design and development of full-stack applications, covering the entire software lifecycle from requirements analysis through architecture, development and deployment.",
+    highlights: [
+      "Design of modern web applications, frontend and backend development, REST APIs and software architectures.",
+      "Advanced study of SQL and NoSQL databases, Agile / Scrum methodologies, software quality and DevOps practices.",
+    ],
+    domains: [
+      "Full-Stack Development",
+      "Software Architecture",
+      "DevOps",
+      "Cloud",
+      "Project Management",
+    ],
+    technologies: [
+      "React",
+      "Next.js",
+      "JavaScript",
+      "TypeScript",
+      "SQL",
+      "NoSQL",
+      "Docker",
+      "Kubernetes",
+      "Git",
+    ],
+    status: "in-progress",
+    logo: "/assets/education/ynov-lille.png",
+    category: "education",
   },
   {
-    title: "Master 2 / Génie Logiciel",
+    title: "Master's Degree in Computer Science – Software Engineering",
+    organization: "University of Bejaia",
+    description:
+      "Specialized training in software engineering: requirements analysis, modeling, architecture design and software systems development.",
+    highlights: [
+      "Advanced study of design methods, software architecture, advanced programming and application lifecycle management.",
+      "Final-year internship at the Béjaïa Port Authority (EPB), completed with excellent feedback.",
+    ],
+    domains: [
+      "Software Engineering",
+      "Software Architecture",
+      "UML Design",
+      "Software Development",
+      "Systems Engineering",
+    ],
+    technologies: [
+      "Java",
+      "Python",
+      "JavaScript",
+      "UML",
+      "SQL",
+      "NoSQL",
+      "Git",
+    ],
+    status: "completed",
+    logo: "/assets/education/university-bejaia.png",
     category: "education",
-    description: "Advanced academic focus in software engineering.",
+  },
+  {
+    title: "Bachelor's Degree in Computer Science – Computer Systems",
+    organization: "University of Bejaia",
+    description:
+      "General computer science training focused on programming fundamentals, algorithms, operating systems, networking and data management.",
+    highlights: [
+      "Strong foundations in algorithms, programming, data structures and database design.",
+      "Company internship at Sonatrach (TRC), introducing network infrastructure, communication equipment and routing mechanisms.",
+    ],
+    domains: [
+      "Algorithms",
+      "Programming",
+      "Computer Systems",
+      "Networks",
+      "Databases",
+    ],
+    technologies: [
+      "C",
+      "Java",
+      "Python",
+      "SQL",
+      "Linux",
+      "Cisco",
+      "Routing",
+    ],
+    status: "completed",
+    logo: "/assets/education/university-bejaia.png",
+    category: "education",
   },
 ];
 export const experience: Experience[] = [];

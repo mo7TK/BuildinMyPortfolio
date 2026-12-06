@@ -1,14 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
-import { education, experience } from "../../data/data-portfolio";
-import type {
-  Education,
-  Experience as ExperienceItem,
-} from "../../types/types-portfolio";
+import { experience } from "../../data/data-portfolio";
+import type { Experience as ExperienceItem } from "../../types/types-portfolio";
 import SectionHeading from "../ui/SectionHeading";
 import { useLanguage } from "../../context/LanguageContext";
 
-type TimelineItem = Education | ExperienceItem;
+type TimelineItem = ExperienceItem;
 
 function formatDateRange(item: TimelineItem) {
   if (!item.startDate && !item.endDate) return "Date to be added";
@@ -19,7 +16,7 @@ function Experience() {
   const { t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
   const [isVisible, setIsVisible] = useState(false);
-  const timelineItems: TimelineItem[] = [...education, ...experience];
+  const timelineItems: TimelineItem[] = [...experience];
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -48,7 +45,7 @@ function Experience() {
     >
       <div className="experience-heading">
         <SectionHeading
-          eyebrow="04 / Development path"
+          eyebrow="05 / Development path"
           title={t("Learning, building, moving forward.")}
           titleId="experience-title"
           description={t(
