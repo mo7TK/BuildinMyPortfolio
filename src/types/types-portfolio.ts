@@ -71,7 +71,10 @@ export interface Experience {
   location?: string;
   startDate?: string;
   endDate?: string;
+  duration?: string;
   description?: string;
+  highlights?: string[];
+  logo?: string;
   category: "experience";
   technologies?: string[];
   link?: string;

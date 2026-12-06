@@ -35,7 +35,7 @@ function Education() {
     >
       <div className="experience-heading">
         <SectionHeading
-          eyebrow="04 / Education"
+          eyebrow="05 / Education"
           title={t("Academic foundations behind my work.")}
           titleId="education-title"
           description={t(
@@ -70,10 +70,10 @@ function Education() {
                   ) : null}
                   <span>{t(item.category)}</span>
                 </div>
-                <div className="education-card-heading">
+                <div className="timeline-card-heading">
                   {item.logo ? (
                     <img
-                      className="education-logo"
+                      className="timeline-logo"
                       src={item.logo}
                       alt=""
                       loading="lazy"
@@ -93,7 +93,7 @@ function Education() {
                   <p className="timeline-description">{t(item.description)}</p>
                 ) : null}
                 {item.highlights?.length ? (
-                  <ul className="education-highlights">
+                  <ul className="timeline-highlights">
                     {item.highlights.map((highlight) => (
                       <li key={highlight}>{t(highlight)}</li>
                     ))}

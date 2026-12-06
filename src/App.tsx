@@ -21,8 +21,8 @@ function App() {
         <About />
         <Skills />
         <Projects />
-        <Education />
         <Experience />
+        <Education />
         <GitHub />
         <CVSection config={cvConfig} />
         <Contact />

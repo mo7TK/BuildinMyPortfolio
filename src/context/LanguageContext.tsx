@@ -51,6 +51,42 @@ const translations: Record<string, string> = {
     "Les fondations académiques de mon parcours.",
   "A summary of the academic training that shaped my approach to computer science and software development.":
     "Un aperçu de la formation académique qui a façonné ma démarche en informatique et en développement logiciel.",
+  "Professional experience and internships.":
+    "Expériences professionnelles et stages.",
+  "Internship experience in software development, computer vision, networking and IT systems.":
+    "Expériences de stage en développement logiciel, vision par ordinateur, réseaux et systèmes informatiques.",
+  "Software Development Intern": "Stagiaire en développement logiciel",
+  "Port of Bejaia · Internship": "Port de Béjaïa · Stage",
+  "IT Intern – Networks and Systems":
+    "Stagiaire en informatique – Réseaux et systèmes",
+  "Sonatrach · Internship": "Sonatrach · Stage",
+  "Bejaia · On-site": "Béjaïa · Sur site",
+  "Mar 2026": "Mars 2026",
+  "May 2026": "Mai 2026",
+  "Apr 2024": "Avr 2024",
+  "May 2024": "Mai 2024",
+  "3 months": "3 mois",
+  "2 months": "2 mois",
+  "Participated in the design and development of an intelligent parking management system for the Port of Béjaïa, based on computer vision and video-stream processing.":
+    "Participation à la conception et au développement d'un système intelligent de gestion du stationnement pour le parking du port de Béjaïa, reposant sur la vision par ordinateur et l'exploitation des flux vidéo.",
+  "Internship at Sonatrach – TRC, with involvement in activities related to IT infrastructure and networking.":
+    "Stage au sein de Sonatrach – TRC, avec une participation aux activités liées à l'infrastructure informatique et aux réseaux.",
+  "Explored and analyzed the company's network infrastructure.":
+    "Découverte et analyse de l'infrastructure réseau de l'entreprise.",
+  "Observed and handled network equipment.":
+    "Observation et manipulation d'équipements réseau.",
+  "Studied routing mechanisms and analyzed routing tables.":
+    "Étude des mécanismes de routage et analyse des tables de routage.",
+  "Participated in activities related to database management.":
+    "Participation à des activités liées à la gestion des bases de données.",
+  "Computer Vision": "Vision par ordinateur",
+  "Image Processing": "Traitement d'images",
+  "Video Processing": "Traitement vidéo",
+  "Computer Networking": "Réseaux informatiques",
+  "Network Administration": "Administration réseau",
+  "Enterprise IT Infrastructure": "Infrastructure informatique d'entreprise",
+  "Associated skills": "Compétences associées",
+  experience: "expérience",
   "Year 1 - Expert Master's in Full-Stack Development":
     "Mastère 1 Expert Développement Fullstack",
   "Master's Degree in Computer Science – Software Engineering":
@@ -95,8 +131,6 @@ const translations: Record<string, string> = {
     "Les étapes de ma formation apparaîtront ici au fur et à mesure.",
   "Learn more": "En savoir plus",
   "Learning, building, moving forward.": "Apprendre, construire, avancer.",
-  "An evolving timeline of the academic foundations behind my work. Professional experience can be added here as it becomes part of the story.":
-    "Une chronologie évolutive des fondations académiques de mon travail. L'expérience professionnelle pourra être ajoutée ici au fil du temps.",
   "Development milestones will appear here as they are added.":
     "Les étapes de mon parcours apparaîtront ici au fur et à mesure.",
   "Explore the code behind the work.": "Explorez le code derrière ces projets.",

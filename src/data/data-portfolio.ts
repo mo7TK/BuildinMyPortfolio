@@ -41,8 +41,8 @@ export const navigationItems: NavigationItem[] = [
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
-  { label: "Education", href: "#education" },
   { label: "Experience", href: "#experience" },
+  { label: "Education", href: "#education" },
   { label: "GitHub", href: "#activity" },
   { label: "CV", href: "#cv" },
   { label: "Contact", href: "#contact" },
@@ -477,4 +477,56 @@ export const education: Education[] = [
     category: "education",
   },
 ];
-export const experience: Experience[] = [];
+export const experience: Experience[] = [
+  {
+    title: "Software Development Intern",
+    organization: "Port of Bejaia · Internship",
+    location: "Bejaia · On-site",
+    startDate: "Mar 2026",
+    endDate: "May 2026",
+    duration: "3 months",
+    description:
+      "Participated in the design and development of an intelligent parking management system for the Port of Béjaïa, based on computer vision and video-stream processing.",
+    technologies: [
+      "Computer Vision",
+      "Image Processing",
+      "Video Processing",
+      "React.js",
+      "TypeScript",
+      "Python",
+      "FastAPI",
+      "React Native",
+      "NoSQL",
+      "OpenCV",
+      "WebSocket",
+    ],
+    logo: "/assets/experience/port-bejaia.png",
+    category: "experience",
+    link: "https://www.linkedin.com/company/28485132/",
+  },
+  {
+    title: "IT Intern – Networks and Systems",
+    organization: "Sonatrach · Internship",
+    location: "Bejaia · On-site",
+    startDate: "Apr 2024",
+    endDate: "May 2024",
+    duration: "2 months",
+    description:
+      "Internship at Sonatrach – TRC, with involvement in activities related to IT infrastructure and networking.",
+    highlights: [
+      "Explored and analyzed the company's network infrastructure.",
+      "Observed and handled network equipment.",
+      "Studied routing mechanisms and analyzed routing tables.",
+      "Participated in activities related to database management.",
+    ],
+    technologies: [
+      "Computer Networking",
+      "Routing",
+      "Network Administration",
+      "Enterprise IT Infrastructure",
+    ],
+    logo: "/assets/experience/sonatrach.png",
+    category: "experience",
+    link: "https://www.linkedin.com/company/17221/",
+  },
+];

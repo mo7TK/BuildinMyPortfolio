@@ -7,9 +7,13 @@ import { useLanguage } from "../../context/LanguageContext";
 
 type TimelineItem = ExperienceItem;
 
-function formatDateRange(item: TimelineItem) {
-  if (!item.startDate && !item.endDate) return "Date to be added";
-  return `${item.startDate ?? "Date to be added"} - ${item.endDate ?? "Present"}`;
+function formatDateRange(item: TimelineItem, t: (text: string) => string) {
+  const dateRange =
+    item.startDate || item.endDate
+      ? `${t(item.startDate ?? "Date to be added")} - ${t(item.endDate ?? "Present")}`
+      : t("Date to be added");
+
+  return item.duration ? `${dateRange} · ${t(item.duration)}` : dateRange;
 }
 
 function Experience() {
@@ -45,11 +49,11 @@ function Experience() {
     >
       <div className="experience-heading">
         <SectionHeading
-          eyebrow="05 / Development path"
-          title={t("Learning, building, moving forward.")}
+          eyebrow="04 / Development path"
+          title={t("Professional experience and internships.")}
           titleId="experience-title"
           description={t(
-            "An evolving timeline of the academic foundations behind my work. Professional experience can be added here as it becomes part of the story.",
+            "Internship experience in software development, computer vision, networking and IT systems.",
           )}
         />
       </div>
@@ -65,26 +69,47 @@ function Experience() {
               <span className="timeline-node" aria-hidden="true" />
               <article className="timeline-card">
                 <div className="timeline-card-topline">
-                  <time>{formatDateRange(item)}</time>
+                  <time>{formatDateRange(item, t)}</time>
                   <span>{t(item.category)}</span>
                 </div>
-                <h3>{item.title}</h3>
-                {item.organization ? (
-                  <p className="timeline-organization">
-                    {item.organization}
-                    {item.location ? ` / ${item.location}` : ""}
+                <div className="timeline-card-heading">
+                  {item.logo ? (
+                    <img
+                      className="timeline-logo"
+                      src={item.logo}
+                      alt=""
+                      loading="lazy"
+                    />
+                  ) : null}
+                  <div>
+                    <h3>{t(item.title)}</h3>
+                    {item.organization ? (
+                      <p className="timeline-organization">
+                        {t(item.organization)}
+                        {item.location ? ` / ${t(item.location)}` : ""}
+                      </p>
+                    ) : null}
+                  </div>
+                </div>
+                {item.description ? (
+                  <p className="timeline-description">
+                    {t(item.description)}
                   </p>
                 ) : null}
-                {item.description ? (
-                  <p className="timeline-description">{item.description}</p>
+                {item.highlights?.length ? (
+                  <ul className="timeline-highlights">
+                    {item.highlights.map((highlight) => (
+                      <li key={highlight}>{t(highlight)}</li>
+                    ))}
+                  </ul>
                 ) : null}
                 {item.technologies?.length ? (
                   <ul
                     className="timeline-tags"
-                    aria-label={`${item.title} technologies`}
+                    aria-label={`${t(item.title)}: ${t("Associated skills")}`}
                   >
                     {item.technologies.map((technology) => (
-                      <li key={technology}>{technology}</li>
+                      <li key={technology}>{t(technology)}</li>
                     ))}
                   </ul>
                 ) : null}
@@ -95,7 +120,7 @@ function Experience() {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    Learn more ↗
+                    {t("Learn more")} ↗
                   </a>
                 ) : null}
               </article>

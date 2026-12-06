@@ -9,21 +9,47 @@
 }
 
 .site-layout > .container {
-  padding-top: var(--space-4);
+  padding-top: 0; /* the header starts at the very top of the page */
 }
 
+/*
+  Header: big bar at the top of the page, smaller bar once scrolled.
+  The space reserved in the layout stays constant (no content jump):
+  only the background bar (::before) changes height, and the items are
+  re-centred inside it through padding-bottom.
+*/
 .site-header {
+  --header-bar-h: 5.5rem; /* big bar */
+  --header-shrink: 1rem; /* how much the bar shrinks once scrolled */
   position: sticky;
   z-index: 20;
   top: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 4.5rem;
+  min-height: 5.5rem;
+  padding-bottom: 0;
+  pointer-events: none; /* the transparent strip under the small bar must not block clicks */
+  transition: padding-bottom var(--transition-base) var(--ease-standard);
+}
+
+.site-header > * {
+  pointer-events: auto;
+}
+
+.site-header::before {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: var(--header-bar-h);
   background: var(--color-header);
   border-bottom: 1px solid var(--color-border);
   backdrop-filter: blur(0.75rem);
+  content: "";
   transition:
+    height var(--transition-base) var(--ease-standard),
     background-color var(--transition-base) var(--ease-standard),
     border-color var(--transition-base) var(--ease-standard),
     box-shadow var(--transition-base) var(--ease-standard);
@@ -42,6 +68,11 @@
 }
 
 .site-header.is-scrolled {
+  --header-bar-h: 4.5rem; /* small bar */
+  padding-bottom: var(--header-shrink);
+}
+
+.site-header.is-scrolled::before {
   background: var(--color-header-scrolled);
   border-color: var(--color-border-strong);
   box-shadow: var(--shadow-sm);
@@ -113,6 +144,29 @@
 .nav-list a.is-active::after {
   transform: scaleX(1);
   transform-origin: left;
+}
+
+/* Vertically centre every navbar item (desktop layout only) */
+@media (min-width: 761px) {
+  .nav-list {
+    align-items: center;
+  }
+
+  .nav-list li {
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem; /* same height as the theme / language buttons */
+  }
+
+  /* the underline was tied to the old link height, so re-anchor it */
+  .nav-list a::after {
+    bottom: 0.55rem;
+  }
 }
 
 .nav-cv {
@@ -1282,14 +1336,14 @@
   color: var(--color-accent);
 }
 
-.education-card-heading {
+.timeline-card-heading {
   display: flex;
   align-items: center;
   gap: var(--space-4);
   margin-bottom: var(--space-5);
 }
 
-.education-logo {
+.timeline-logo {
   flex: 0 0 3.25rem;
   width: 3.25rem;
   height: 3.25rem;
@@ -1298,19 +1352,19 @@
   border-radius: var(--radius-sm);
 }
 
-.education-card-heading > div {
+.timeline-card-heading > div {
   min-width: 0;
 }
 
-.timeline-card .education-card-heading h3 {
+.timeline-card .timeline-card-heading h3 {
   margin: 0 0 var(--space-2);
 }
 
-.education-card-heading .timeline-organization {
+.timeline-card-heading .timeline-organization {
   margin-bottom: 0;
 }
 
-.education-highlights {
+.timeline-highlights {
   display: grid;
   gap: var(--space-2);
   margin: 0 0 var(--space-5);
@@ -2372,13 +2426,14 @@
 }
 
 @media (max-width: 760px) {
-  .site-layout > .container {
-    padding-top: var(--space-3);
+  .site-header {
+    --header-bar-h: 4.75rem; /* big bar */
+    --header-shrink: 0.75rem;
+    min-height: 4.75rem;
   }
 
-  .site-header {
-    min-height: 4rem;
-    padding: var(--space-2) 0;
+  .site-header.is-scrolled {
+    --header-bar-h: 4rem; /* small bar */
   }
 
   .menu-toggle {
@@ -2387,7 +2442,7 @@
 
   .primary-navigation {
     position: absolute;
-    top: calc(100% + var(--space-2));
+    top: calc(var(--header-bar-h) + var(--space-2));
     right: 0;
     left: 0;
     visibility: hidden;
@@ -2772,4 +2827,69 @@
 .contact-section,
 .site-footer {
   padding-inline: var(--content-padding);
+}
+
+/* Hamburger menu on tablet widths, where the full navbar does not fit */
+@media (min-width: 761px) and (max-width: 1210px) {
+  .site-header {
+    --header-bar-h: 4.75rem; /* big bar */
+    --header-shrink: 0.75rem;
+    min-height: 4.75rem;
+  }
+
+  .site-header.is-scrolled {
+    --header-bar-h: 4rem; /* small bar */
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .primary-navigation {
+    position: absolute;
+    top: calc(var(--header-bar-h) + var(--space-2));
+    right: var(--content-padding);
+    left: var(--content-padding);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-0.5rem);
+    transition:
+      opacity var(--transition-base) var(--ease-standard),
+      transform var(--transition-base) var(--ease-standard),
+      visibility var(--transition-base) var(--ease-standard);
+  }
+
+  .primary-navigation.is-open {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+
+  .nav-list {
+    display: grid;
+    gap: 0;
+    padding: var(--space-2);
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+  }
+
+  .nav-list a {
+    min-height: 3rem;
+    padding: 0 var(--space-4);
+  }
+
+  .nav-list a::after {
+    right: var(--space-4);
+    bottom: 0;
+    left: var(--space-4);
+  }
+
+  .theme-toggle-item,
+  .language-toggle-item {
+    justify-content: center;
+    margin: var(--space-2) 0 0;
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--color-border);
+  }
 }
