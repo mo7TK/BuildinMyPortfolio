@@ -148,13 +148,6 @@ function GitHub() {
           </p>
         ) : contributions.length ? (
           <div className="contribution-calendar">
-            <div className="activity-month-labels" aria-hidden="true">
-              {monthLabels.map(({ label, week }) => (
-                <span key={label} style={{ gridColumnStart: week }}>
-                  {label}
-                </span>
-              ))}
-            </div>
             <div className="activity-chart-body">
               <div className="activity-weekday-labels" aria-hidden="true">
                 <span />
@@ -166,24 +159,40 @@ function GitHub() {
                 <span />
               </div>
               <div
-                className="activity-grid"
-                role="img"
-                aria-label={t("GitHub contributions for this year")}
+                className="activity-calendar-scroll"
+                role="region"
+                aria-label={t("Scrollable contribution calendar")}
+                tabIndex={0}
               >
-                {calendarDays.map((contribution, index) =>
-                  contribution ? (
-                    <span
-                      className={`activity-cell activity-level-${contribution.level}`}
-                      key={contribution.date}
-                      title={`${contribution.date}: ${contribution.count}`}
-                    />
-                  ) : (
-                    <span
-                      className="activity-cell activity-cell-empty"
-                      key={`empty-${index}`}
-                    />
-                  ),
-                )}
+                <div className="activity-calendar-content">
+                  <div className="activity-month-labels" aria-hidden="true">
+                    {monthLabels.map(({ label, week }) => (
+                      <span key={label} style={{ gridColumnStart: week }}>
+                        {label}
+                      </span>
+                    ))}
+                  </div>
+                  <div
+                    className="activity-grid"
+                    role="img"
+                    aria-label={t("GitHub contributions for this year")}
+                  >
+                    {calendarDays.map((contribution, index) =>
+                      contribution ? (
+                        <span
+                          className={`activity-cell activity-level-${contribution.level}`}
+                          key={contribution.date}
+                          title={`${contribution.date}: ${contribution.count}`}
+                        />
+                      ) : (
+                        <span
+                          className="activity-cell activity-cell-empty"
+                          key={`empty-${index}`}
+                        />
+                      ),
+                    )}
+                  </div>
+                </div>
               </div>
             </div>
             <div className="activity-calendar-footer">

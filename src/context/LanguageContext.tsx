@@ -51,42 +51,6 @@ const translations: Record<string, string> = {
     "Les fondations académiques de mon parcours.",
   "A summary of the academic training that shaped my approach to computer science and software development.":
     "Un aperçu de la formation académique qui a façonné ma démarche en informatique et en développement logiciel.",
-  "Professional experience and internships.":
-    "Expériences professionnelles et stages.",
-  "Internship experience in software development, computer vision, networking and IT systems.":
-    "Expériences de stage en développement logiciel, vision par ordinateur, réseaux et systèmes informatiques.",
-  "Software Development Intern": "Stagiaire en développement logiciel",
-  "Port of Bejaia · Internship": "Port de Béjaïa · Stage",
-  "IT Intern – Networks and Systems":
-    "Stagiaire en informatique – Réseaux et systèmes",
-  "Sonatrach · Internship": "Sonatrach · Stage",
-  "Bejaia · On-site": "Béjaïa · Sur site",
-  "Mar 2026": "Mars 2026",
-  "May 2026": "Mai 2026",
-  "Apr 2024": "Avr 2024",
-  "May 2024": "Mai 2024",
-  "3 months": "3 mois",
-  "2 months": "2 mois",
-  "Participated in the design and development of an intelligent parking management system for the Port of Béjaïa, based on computer vision and video-stream processing.":
-    "Participation à la conception et au développement d'un système intelligent de gestion du stationnement pour le parking du port de Béjaïa, reposant sur la vision par ordinateur et l'exploitation des flux vidéo.",
-  "Internship at Sonatrach – TRC, with involvement in activities related to IT infrastructure and networking.":
-    "Stage au sein de Sonatrach – TRC, avec une participation aux activités liées à l'infrastructure informatique et aux réseaux.",
-  "Explored and analyzed the company's network infrastructure.":
-    "Découverte et analyse de l'infrastructure réseau de l'entreprise.",
-  "Observed and handled network equipment.":
-    "Observation et manipulation d'équipements réseau.",
-  "Studied routing mechanisms and analyzed routing tables.":
-    "Étude des mécanismes de routage et analyse des tables de routage.",
-  "Participated in activities related to database management.":
-    "Participation à des activités liées à la gestion des bases de données.",
-  "Computer Vision": "Vision par ordinateur",
-  "Image Processing": "Traitement d'images",
-  "Video Processing": "Traitement vidéo",
-  "Computer Networking": "Réseaux informatiques",
-  "Network Administration": "Administration réseau",
-  "Enterprise IT Infrastructure": "Infrastructure informatique d'entreprise",
-  "Associated skills": "Compétences associées",
-  experience: "expérience",
   "Year 1 - Expert Master's in Full-Stack Development":
     "Mastère 1 Expert Développement Fullstack",
   "Master's Degree in Computer Science – Software Engineering":
@@ -131,12 +95,13 @@ const translations: Record<string, string> = {
     "Les étapes de ma formation apparaîtront ici au fur et à mesure.",
   "Learn more": "En savoir plus",
   "Learning, building, moving forward.": "Apprendre, construire, avancer.",
+  "An evolving timeline of the academic foundations behind my work. Professional experience can be added here as it becomes part of the story.":
+    "Une chronologie évolutive des fondations académiques de mon travail. L'expérience professionnelle pourra être ajoutée ici au fil du temps.",
   "Development milestones will appear here as they are added.":
     "Les étapes de mon parcours apparaîtront ici au fur et à mesure.",
   "Explore the code behind the work.": "Explorez le code derrière ces projets.",
   "GitHub contribution activity": "Activité de contributions GitHub",
-  "GitHub contributions for this year":
-    "Contributions GitHub de cette année",
+  "GitHub contributions for this year": "Contributions GitHub de cette année",
   "GitHub contributions could not be loaded.":
     "Les contributions GitHub n'ont pas pu être chargées.",
   "Loading contributions...": "Chargement des contributions...",
@@ -273,6 +238,53 @@ const translations: Record<string, string> = {
     "Intégration de plusieurs technologies et composants indépendants dans une architecture cohérente.",
   "Displaying camera feeds, detection results and parking availability indicators simultaneously in the management interface.":
     "Visualisation simultanée des flux vidéo, des détections et des indicateurs de disponibilité dans l'interface de gestion.",
+  "FurnishUp – Furniture Marketplace": "FurnishUp – Marketplace de meubles",
+  "A full-stack e-commerce marketplace where users buy and sell furniture, with an admin back office and an AI shopping assistant.":
+    "Une marketplace e-commerce full-stack où les utilisateurs achètent et vendent des meubles, avec un back-office administrateur et un assistant d'achat basé sur l'IA.",
+  "University project (team of five) – Full-stack furniture e-commerce marketplace":
+    "Projet universitaire (équipe de cinq) – Marketplace e-commerce de meubles full-stack",
+  "FurnishUp is a full-stack e-commerce web application dedicated to furniture, developed as a university project by a team of five students.":
+    "FurnishUp est une application web e-commerce full-stack dédiée aux meubles, développée dans le cadre d'un projet universitaire par une équipe de cinq étudiants.",
+  "Visitors can browse products by category, search the catalogue, add items to a cart or buy instantly, and complete a checkout with a delivery address. Registered users can also sell: they publish their own products, which an administrator validates before they appear on the site.":
+    "Les visiteurs peuvent parcourir les produits par catégorie, rechercher dans le catalogue, ajouter des articles au panier ou acheter immédiatement, puis finaliser leur commande avec une adresse de livraison. Les utilisateurs inscrits peuvent aussi vendre : ils publient leurs propres produits, qu'un administrateur valide avant leur affichage sur le site.",
+  "The platform includes an administration area for managing products, users and orders with statistics, as well as a chatbot powered by Google Gemini that answers questions about the site and suggests matching products.":
+    "La plateforme comprend un espace d'administration pour gérer les produits, les utilisateurs et les commandes avec des statistiques, ainsi qu'un chatbot propulsé par Google Gemini qui répond aux questions sur le site et propose des produits adaptés.",
+  "E-commerce / Full Stack Development":
+    "E-commerce / Développement full-stack",
+  "Giving individuals and sellers a single place to buy and sell furniture online, with controlled publication of products.":
+    "Offrir aux particuliers et aux vendeurs un lieu unique pour acheter et vendre des meubles en ligne, avec une publication des produits contrôlée.",
+  "A React and Express marketplace backed by MongoDB, with account-based selling, administrator validation of products and an AI assistant to help visitors find items.":
+    "Une marketplace React et Express reposant sur MongoDB, avec vente via compte utilisateur, validation des produits par un administrateur et un assistant IA pour aider les visiteurs à trouver des articles.",
+  "User registration and login with JWT-based authentication and password hashing.":
+    "Inscription et connexion des utilisateurs avec authentification JWT et hachage des mots de passe.",
+  "Product catalogue organised by room categories, with search and product detail pages including comments.":
+    "Catalogue de produits organisé par catégories de pièces, avec recherche et pages de détail incluant des commentaires.",
+  "Shopping cart, instant purchase and a multi-step checkout with address, payment and order review.":
+    "Panier, achat immédiat et tunnel de commande en plusieurs étapes : adresse, paiement et récapitulatif.",
+  "Marketplace model: any user can publish products with image uploads, validated by an administrator before going live.":
+    "Modèle marketplace : tout utilisateur peut publier des produits avec images, validés par un administrateur avant leur mise en ligne.",
+  "Order management for buyers, sellers and administrators, including order confirmation and shipping updates.":
+    "Gestion des commandes pour les acheteurs, vendeurs et administrateurs, avec confirmation de commande et suivi d'expédition.",
+  "Administration dashboard with statistics, plus management of users, products and orders.":
+    "Tableau de bord d'administration avec statistiques, ainsi que la gestion des utilisateurs, des produits et des commandes.",
+  "AI chatbot using Google Gemini that answers questions about the site and recommends products.":
+    "Chatbot IA basé sur Google Gemini qui répond aux questions sur le site et recommande des produits.",
+  "Complete REST API built with Express and Mongoose, with separate models for users, products and orders.":
+    "API REST complète construite avec Express et Mongoose, avec des modèles distincts pour les utilisateurs, les produits et les commandes.",
+  "Private API routes protected by a JWT verification middleware, with an administration area for moderating products and orders.":
+    "Routes d'API privées protégées par un middleware de vérification JWT, avec un espace d'administration pour modérer les produits et les commandes.",
+  "Product image upload handled with Multer.":
+    "Téléversement des images de produits géré avec Multer.",
+  "Frontend deployed on Vercel and backend on Render, with a MongoDB Atlas database.":
+    "Frontend déployé sur Vercel et backend sur Render, avec une base de données MongoDB Atlas.",
+  "Designing an order flow shared between buyers, sellers and administrators.":
+    "Concevoir un flux de commande partagé entre acheteurs, vendeurs et administrateurs.",
+  "Adding an approval step so that user-submitted products are reviewed before publication.":
+    "Ajouter une étape de validation pour que les produits soumis par les utilisateurs soient vérifiés avant publication.",
+  "Connecting a generative AI assistant to the catalogue so that it can return real products.":
+    "Connecter un assistant d'IA générative au catalogue pour qu'il puisse renvoyer de vrais produits.",
+  "Coordinating the work of a five-person team on a single full-stack codebase.":
+    "Coordonner le travail d'une équipe de cinq personnes sur une même base de code full-stack.",
   "A platform designed to help Algerian students access previous exams and educational resources.":
     "Une plateforme conçue pour aider les étudiants algériens à accéder aux anciens examens et aux ressources éducatives.",
   "Detecting parking space availability from a camera feed.":
