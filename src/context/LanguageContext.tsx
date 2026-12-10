@@ -99,6 +99,40 @@ const translations: Record<string, string> = {
     "Une chronologie évolutive des fondations académiques de mon travail. L'expérience professionnelle pourra être ajoutée ici au fil du temps.",
   "Development milestones will appear here as they are added.":
     "Les étapes de mon parcours apparaîtront ici au fur et à mesure.",
+  "Professional experience and internships.":
+    "Expérience professionnelle et stages.",
+  "Internship experience in software development, computer vision, networking and IT systems.":
+    "Expérience de stage en développement logiciel, vision par ordinateur, réseaux et systèmes informatiques.",
+  "Software Development Intern": "Stagiaire en développement logiciel",
+  "IT Intern – Networks and Systems":
+    "Stagiaire en informatique – Réseaux et systèmes",
+  "Port de Béjaïa": "Port de Béjaïa",
+  "Bejaia · On-site": "Béjaïa · Sur site",
+  "3 mos": "3 mois",
+  "2 mos": "2 mois",
+  "Contributed to the design and development of an intelligent parking management system for the Port of Béjaïa, based on computer vision and live video streams.":
+    "Participation à la conception et au développement d'un système intelligent de gestion du stationnement pour le port de Béjaïa, reposant sur la vision par ordinateur et l'exploitation des flux vidéo.",
+  "Developed parking-space detection and occupancy monitoring from camera feeds.":
+    "Développement de la détection des places de stationnement et du suivi de leur occupation à partir des flux vidéo.",
+  "Integrated real-time detection results between the video-processing service, backend and user interfaces.":
+    "Intégration des résultats de détection en temps réel entre le service de traitement vidéo, le backend et les interfaces utilisateur.",
+  "Computer Vision": "Vision par ordinateur",
+  "Image Processing": "Traitement d'images",
+  "Video Processing": "Traitement vidéo",
+  "Internship within Sonatrach – TRC, contributing to activities related to IT infrastructure and networks.":
+    "Stage au sein de Sonatrach – TRC, avec une participation aux activités liées à l'infrastructure informatique et aux réseaux.",
+  "Discovered and analyzed the company's network infrastructure.":
+    "Découverte et analyse de l'infrastructure réseau de l'entreprise.",
+  "Observed and worked with network equipment.":
+    "Observation et manipulation d'équipements réseau.",
+  "Studied routing mechanisms and analyzed routing tables.":
+    "Étude des mécanismes de routage et analyse des tables de routage.",
+  "Participated in activities related to database management.":
+    "Participation aux activités liées à la gestion des bases de données.",
+  "Computer Networking": "Réseaux informatiques",
+  "Network Administration": "Administration réseau",
+  "Enterprise IT Infrastructure": "Infrastructure informatique d'entreprise",
+  experience: "expérience",
   "Explore the code behind the work.": "Explorez le code derrière ces projets.",
   "GitHub contribution activity": "Activité de contributions GitHub",
   "GitHub contributions for this year": "Contributions GitHub de cette année",

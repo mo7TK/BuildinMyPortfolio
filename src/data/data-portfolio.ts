@@ -41,8 +41,8 @@ export const navigationItems: NavigationItem[] = [
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
-  { label: "Education", href: "#education" },
   { label: "Experience", href: "#experience" },
+  { label: "Education", href: "#education" },
   { label: "GitHub", href: "#activity" },
   { label: "CV", href: "#cv" },
   { label: "Contact", href: "#contact" },
@@ -526,4 +526,60 @@ export const education: Education[] = [
     category: "education",
   },
 ];
-export const experience: Experience[] = [];
+export const experience: Experience[] = [
+  {
+    title: "Software Development Intern",
+    organization: "Port de Béjaïa",
+    location: "Bejaia · On-site",
+    startDate: "Mar 2026",
+    endDate: "May 2026",
+    duration: "3 mos",
+    description:
+      "Contributed to the design and development of an intelligent parking management system for the Port of Béjaïa, based on computer vision and live video streams.",
+    highlights: [
+      "Developed parking-space detection and occupancy monitoring from camera feeds.",
+      "Integrated real-time detection results between the video-processing service, backend and user interfaces.",
+    ],
+    technologies: [
+      "Computer Vision",
+      "Image Processing",
+      "Video Processing",
+      "React",
+      "TypeScript",
+      "Python",
+      "FastAPI",
+      "React Native",
+      "NoSQL",
+      "OpenCV",
+      "WebSocket",
+    ],
+    logo: "/assets/experience/port-bejaia.png",
+    category: "experience",
+    link: "https://www.linkedin.com/company/28485132/",
+  },
+  {
+    title: "IT Intern – Networks and Systems",
+    organization: "Sonatrach",
+    location: "Bejaia · On-site",
+    startDate: "Apr 2024",
+    endDate: "May 2024",
+    duration: "2 mos",
+    description:
+      "Internship within Sonatrach – TRC, contributing to activities related to IT infrastructure and networks.",
+    highlights: [
+      "Discovered and analyzed the company's network infrastructure.",
+      "Observed and worked with network equipment.",
+      "Studied routing mechanisms and analyzed routing tables.",
+      "Participated in activities related to database management.",
+    ],
+    technologies: [
+      "Computer Networking",
+      "Routing",
+      "Network Administration",
+      "Enterprise IT Infrastructure",
+    ],
+    logo: "/assets/experience/sonatrach.png",
+    category: "experience",
+    link: "https://www.linkedin.com/company/17221/",
+  },
+];
