@@ -1838,10 +1838,28 @@
 }
 
 .carousel-controls {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: 0;
+  left: 0;
   display: flex;
-  flex-shrink: 0;
-  gap: var(--space-3);
-  padding-bottom: var(--space-2);
+  justify-content: space-between;
+  padding: 0 var(--space-3);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition: opacity var(--transition-fast) var(--ease-standard);
+}
+
+.project-carousel {
+  position: relative;
+}
+
+.project-carousel:hover .carousel-controls,
+.project-carousel:focus-within .carousel-controls {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .carousel-arrow {
@@ -1891,7 +1909,21 @@
   display: none;
 }
 
-.project-track[data-fade-end="true"] {
+.project-track[data-fade-start="true"][data-fade-end="true"] {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 5rem,
+    #000 calc(100% - 5rem),
+    transparent
+  );
+}
+
+.project-track[data-fade-start="true"][data-fade-end="false"] {
+  mask-image: linear-gradient(to right, transparent, #000 5rem);
+}
+
+.project-track[data-fade-start="false"][data-fade-end="true"] {
   mask-image: linear-gradient(to right, #000 calc(100% - 5rem), transparent);
 }
 

@@ -96,7 +96,7 @@ export const aboutHighlights: AboutHighlight[] = [
   },
 ];
 
-export const projects: Project[] = [
+const projectItems: Project[] = [
   {
     id: "secret-bookmaker",
     title: "Secret Bookmaker – Paris sociaux temps réel",
@@ -278,6 +278,10 @@ export const projects: Project[] = [
     image: "/assets/projects/webedu-placeholder.svg",
   },
 ];
+
+export const projects: Project[] = projectItems
+  .filter((project) => project.id !== "secret-bookmaker")
+  .concat(projectItems.filter((project) => project.id === "secret-bookmaker"));
 export const skills: Skill[] = [
   {
     name: "JavaScript",

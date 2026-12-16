@@ -76,6 +76,7 @@ function Projects() {
     if (!track) return undefined;
     const observer = new ResizeObserver(updateScrollState);
     observer.observe(track);
+    updateScrollState();
     return () => observer.disconnect();
   }, [updateScrollState]);
 
@@ -118,6 +119,26 @@ function Projects() {
             )}
           />
         </div>
+      </div>
+      <div className="project-carousel">
+        <ul
+          ref={trackRef}
+          className="project-track"
+          data-fade-start={scrollState.canPrev}
+          data-fade-end={scrollState.canNext}
+          onScroll={updateScrollState}
+          aria-label={t("Projects")}
+        >
+          {projects.map((project, index) => (
+            <li className="project-slide" key={project.id}>
+              <ProjectCard
+                project={project}
+                index={index}
+                onOpen={() => openProject(project.id)}
+              />
+            </li>
+          ))}
+        </ul>
         <div className="carousel-controls">
           <button
             className="carousel-arrow"
@@ -139,23 +160,6 @@ function Projects() {
           </button>
         </div>
       </div>
-      <ul
-        ref={trackRef}
-        className="project-track"
-        data-fade-end={scrollState.canNext}
-        onScroll={updateScrollState}
-        aria-label={t("Projects")}
-      >
-        {projects.map((project, index) => (
-          <li className="project-slide" key={project.id}>
-            <ProjectCard
-              project={project}
-              index={index}
-              onOpen={() => openProject(project.id)}
-            />
-          </li>
-        ))}
-      </ul>
       {selectedProject ? (
         <ProjectDetails project={selectedProject} onClose={closeProject} />
       ) : null}
