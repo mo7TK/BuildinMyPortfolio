@@ -156,8 +156,6 @@ const projectItems: Project[] = [
     title: "Parkora – Intelligent Parking Management System",
     description:
       "An intelligent parking management system that automates parking-space detection and occupancy monitoring.",
-    subtitle:
-      "Final-year project (team of two) – Computer vision-based smart parking system",
     longDescription: [
       "Parkora is a full-stack intelligent parking management solution designed to automate parking-space detection and simplify occupancy monitoring through computer vision.",
       "The system processes camera feeds to analyze parking-space occupancy using YOLOv8. Detection results are transmitted to the backend to update parking availability information and make it accessible through the application's different interfaces.",
@@ -178,6 +176,7 @@ const projectItems: Project[] = [
     category: "Smart Parking / Computer Vision / Full Stack Development",
     image: "/assets/projects/parkora-portfolio.png",
     featured: true,
+    websiteUrl: "https://parkoravitrinesite.vercel.app/",
     problem:
       "Automatically detecting parking-space availability from camera feeds.",
     solution:

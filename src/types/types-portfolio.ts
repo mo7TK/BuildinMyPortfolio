@@ -19,6 +19,7 @@ export interface Project {
   image?: string;
   githubUrl?: string;
   liveDemoUrl?: string;
+  websiteUrl?: string;
   caseStudyUrl?: string;
   problem?: string;
   solution?: string;

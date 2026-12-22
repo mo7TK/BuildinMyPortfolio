@@ -41,6 +41,13 @@ function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
 
     if (!dialog) return undefined;
 
+    const root = document.documentElement;
+    const body = document.body;
+    const previousRootOverflow = root.style.overflow;
+    const previousBodyOverflow = body.style.overflow;
+
+    root.style.overflow = "hidden";
+    body.style.overflow = "hidden";
     previouslyFocusedRef.current = document.activeElement as HTMLElement | null;
     dialog.showModal();
     closeButtonRef.current?.focus();
@@ -75,6 +82,8 @@ function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
     return () => {
       dialog.removeEventListener("keydown", handleTabKey);
       dialog.close();
+      root.style.overflow = previousRootOverflow;
+      body.style.overflow = previousBodyOverflow;
       restoreFocus();
       window.clearTimeout(copyTimeoutRef.current);
     };
@@ -188,7 +197,19 @@ function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
             </div>
           ) : null}
           <div className="project-dialog-body">
-            <h2 id={`${project.id}-details-title`}>{t(project.title)}</h2>
+            <div className="project-dialog-title-row">
+              <h2 id={`${project.id}-details-title`}>{t(project.title)}</h2>
+              {project.websiteUrl ? (
+                <a
+                  className="button button-primary"
+                  href={project.websiteUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {t("Discover more about Parkora")}
+                </a>
+              ) : null}
+            </div>
             {project.subtitle ? (
               <p className="project-dialog-subtitle">{t(project.subtitle)}</p>
             ) : null}

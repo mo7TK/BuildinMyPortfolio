@@ -2285,6 +2285,26 @@
   font-size: clamp(1.75rem, 4vw, 2.5rem);
 }
 
+.project-dialog-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-3);
+}
+
+.project-dialog-title-row h2 {
+  flex: 1 1 16rem;
+  min-width: 0;
+  margin: 0;
+}
+
+.project-dialog-title-row .button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
 .project-dialog-subtitle {
   margin: 0 0 var(--space-8);
   color: var(--color-danger);

@@ -174,6 +174,7 @@ const translations: Record<string, string> = {
   Featured: "À la une",
   "Explore project": "Explorer le projet",
   "Live Demo": "Démo en ligne",
+  "Discover more about Parkora": "Découvrir plus sur Parkora",
   "View repository": "Voir le dépôt",
   Problem: "Problème",
   Solution: "Solution",
