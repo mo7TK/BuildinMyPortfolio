@@ -14,6 +14,8 @@ interface DetailListProps {
 }
 
 function DetailList({ title, items }: DetailListProps) {
+  const { t } = useLanguage();
+
   if (!items?.length) return null;
 
   return (
@@ -21,7 +23,7 @@ function DetailList({ title, items }: DetailListProps) {
       <h3>{title}</h3>
       <ul>
         {items.map((item) => (
-          <li key={item}>{item}</li>
+          <li key={item}>{t(item)}</li>
         ))}
       </ul>
     </section>
@@ -105,7 +107,7 @@ function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
 
   const metaParts = [
     project.year ? String(project.year) : null,
-    project.category,
+    t(project.category),
     project.status ? t(projectStatusLabels[project.status]) : null,
   ].filter((part): part is string => Boolean(part));
 

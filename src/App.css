@@ -2302,7 +2302,12 @@
 
 .project-dialog-title-row .button {
   flex: 0 0 auto;
+  text-decoration: none;
   white-space: nowrap;
+}
+
+.project-dialog-title-row .button:hover {
+  transform: none;
 }
 
 .project-dialog-subtitle {
