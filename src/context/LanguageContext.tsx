@@ -274,52 +274,48 @@ const translations: Record<string, string> = {
   "Displaying camera feeds, detection results and parking availability indicators simultaneously in the management interface.":
     "Visualisation simultanée des flux vidéo, des détections et des indicateurs de disponibilité dans l'interface de gestion.",
   "FurnishUp – Furniture Marketplace": "FurnishUp – Marketplace de meubles",
-  "A full-stack e-commerce marketplace where users buy and sell furniture, with an admin back office and an AI shopping assistant.":
-    "Une marketplace e-commerce full-stack où les utilisateurs achètent et vendent des meubles, avec un back-office administrateur et un assistant d'achat basé sur l'IA.",
-  "University project (team of five) – Full-stack furniture e-commerce marketplace":
-    "Projet universitaire (équipe de cinq) – Marketplace e-commerce de meubles full-stack",
-  "FurnishUp is a full-stack e-commerce web application dedicated to furniture, developed as a university project by a team of five students.":
-    "FurnishUp est une application web e-commerce full-stack dédiée aux meubles, développée dans le cadre d'un projet universitaire par une équipe de cinq étudiants.",
-  "Visitors can browse products by category, search the catalogue, add items to a cart or buy instantly, and complete a checkout with a delivery address. Registered users can also sell: they publish their own products, which an administrator validates before they appear on the site.":
-    "Les visiteurs peuvent parcourir les produits par catégorie, rechercher dans le catalogue, ajouter des articles au panier ou acheter immédiatement, puis finaliser leur commande avec une adresse de livraison. Les utilisateurs inscrits peuvent aussi vendre : ils publient leurs propres produits, qu'un administrateur valide avant leur affichage sur le site.",
-  "The platform includes an administration area for managing products, users and orders with statistics, as well as a chatbot powered by Google Gemini that answers questions about the site and suggests matching products.":
-    "La plateforme comprend un espace d'administration pour gérer les produits, les utilisateurs et les commandes avec des statistiques, ainsi qu'un chatbot propulsé par Google Gemini qui répond aux questions sur le site et propose des produits adaptés.",
+  "A full-stack furniture marketplace covering the whole buying and selling cycle: catalogue, cart, checkout, seller space, admin back office and an AI assistant connected to the database.":
+    "Une marketplace de meubles full-stack couvrant tout le cycle d'achat et de vente : catalogue, panier, commande, espace vendeur, back-office administrateur et assistant IA connecté à la base de données.",
+  "FurnishUp is a full-stack marketplace dedicated to buying and selling new and second-hand furniture. Designed and built as a university project, it was taken from UML modelling through to an application deployed online, with a React frontend, an Express REST API and a MongoDB database.":
+    "FurnishUp est une marketplace full-stack dédiée à l'achat et à la vente de meubles neufs et d'occasion. Conçue et réalisée dans le cadre d'un projet universitaire, elle a été menée de la modélisation UML jusqu'à une application déployée en ligne, avec un frontend React, une API REST Express et une base de données MongoDB.",
+  "The goal was to bring three roles together on one platform. Visitors browse the catalogue and fill a cart without creating an account, registered users can both buy and sell, and an administrator reviews every listing before it goes live, then tracks activity from a dashboard.":
+    "L'objectif était de réunir trois rôles sur une même plateforme. Les visiteurs parcourent le catalogue et remplissent un panier sans créer de compte, les utilisateurs inscrits peuvent à la fois acheter et vendre, et un administrateur vérifie chaque annonce avant sa mise en ligne, puis suit l'activité depuis un tableau de bord.",
+  "An assistant powered by Google Gemini completes the experience: it turns a question written in natural language into a MongoDB query and replies with real products from the catalogue, displayed directly in the chat.":
+    "Un assistant propulsé par Google Gemini complète l'expérience : il traduit une question en langage naturel en requête MongoDB et répond avec de vrais produits du catalogue, affichés directement dans la conversation.",
+  "Letting individuals sell furniture online while keeping control over what is published, and following orders that can contain products from several sellers.":
+    "Permettre aux particuliers de vendre des meubles en ligne tout en gardant le contrôle sur ce qui est publié, et suivre des commandes pouvant contenir des produits de plusieurs vendeurs.",
+  "A marketplace where a single account is enough to buy and sell, with admin approval of listings, shipping tracked product by product and an AI assistant to search the catalogue.":
+    "Une marketplace où un seul compte suffit pour acheter et vendre, avec validation des annonces par l'administrateur, expédition suivie produit par produit et assistant IA pour interroger le catalogue.",
+  "Catalogue organised by room, with name search and detailed product pages: photos, dimensions, material, colour, condition, discounted price and customer reviews.":
+    "Catalogue organisé par pièce, avec recherche par nom et fiches produit détaillées : photos, dimensions, matériau, couleur, état, prix réduit et avis clients.",
+  "Cart available without an account, then automatically merged with the saved cart after login.":
+    "Panier accessible sans compte, puis fusionné automatiquement avec le panier enregistré après la connexion.",
+  "Instant purchase or multi-step checkout: delivery address, payment form and order review.":
+    "Achat immédiat ou commande en plusieurs étapes : adresse de livraison, formulaire de paiement et récapitulatif.",
+  "Seller space to publish and edit listings with up to four photos, follow their approval and manage sales.":
+    "Espace vendeur pour publier et modifier des annonces avec jusqu'à quatre photos, suivre leur validation et gérer les ventes.",
+  "Order tracking from pending to confirmed to shipped, with a purchase history for each customer.":
+    "Suivi des commandes, de l'attente à la confirmation puis à l'expédition, avec un historique d'achats pour chaque client.",
+  "Admin back office: listing approval, management of products, users and orders, and charts showing activity, revenue and the 5% commission on third-party sales.":
+    "Back-office administrateur : validation des annonces, gestion des produits, des utilisateurs et des commandes, et graphiques présentant l'activité, les revenus et la commission de 5 % sur les ventes des autres vendeurs.",
+  "AI assistant that explains how the site works and suggests products matching the request.":
+    "Assistant IA qui explique le fonctionnement du site et propose des produits correspondant à la demande.",
+  "Complete UML design before development: use case, sequence, class and state diagrams.":
+    "Conception UML complète avant le développement : diagrammes de cas d'utilisation, de séquence, de classes et d'états-transitions.",
+  "REST API structured around three Mongoose models (users, products, orders), with JWT authentication and passwords hashed with bcrypt.":
+    "API REST structurée autour de trois modèles Mongoose (utilisateurs, produits, commandes), avec authentification JWT et mots de passe hachés avec bcrypt.",
+  "Generative AI connected to the application's data, not just a text chatbot.":
+    "IA générative reliée aux données de l'application, et pas un simple chatbot textuel.",
+  "Application deployed online: frontend on Vercel, API on Render and database on MongoDB Atlas.":
+    "Application déployée en ligne : frontend sur Vercel, API sur Render et base de données sur MongoDB Atlas.",
+  "Keeping the cart consistent between the browser and the database when a visitor logs in, without losing or duplicating items.":
+    "Garder un panier cohérent entre le navigateur et la base de données lorsqu'un visiteur se connecte, sans perdre ni dupliquer d'articles.",
+  "Handling multi-seller orders: each product is shipped separately, and the order only becomes shipped once every item has been sent.":
+    "Gérer les commandes multi-vendeurs : chaque produit est expédié séparément, et la commande ne passe à l'état « Envoyée » qu'une fois tous les articles envoyés.",
+  "Turning the AI model's answers into usable queries: describing the data schema in the prompt, extracting the generated query and filtering out dangerous operations before running it.":
+    "Transformer les réponses du modèle d'IA en requêtes exploitables : décrire le schéma de données dans le prompt, extraire la requête générée et filtrer les opérations dangereuses avant de l'exécuter.",
   "E-commerce / Full Stack Development":
     "E-commerce / Développement full-stack",
-  "Giving individuals and sellers a single place to buy and sell furniture online, with controlled publication of products.":
-    "Offrir aux particuliers et aux vendeurs un lieu unique pour acheter et vendre des meubles en ligne, avec une publication des produits contrôlée.",
-  "A React and Express marketplace backed by MongoDB, with account-based selling, administrator validation of products and an AI assistant to help visitors find items.":
-    "Une marketplace React et Express reposant sur MongoDB, avec vente via compte utilisateur, validation des produits par un administrateur et un assistant IA pour aider les visiteurs à trouver des articles.",
-  "User registration and login with JWT-based authentication and password hashing.":
-    "Inscription et connexion des utilisateurs avec authentification JWT et hachage des mots de passe.",
-  "Product catalogue organised by room categories, with search and product detail pages including comments.":
-    "Catalogue de produits organisé par catégories de pièces, avec recherche et pages de détail incluant des commentaires.",
-  "Shopping cart, instant purchase and a multi-step checkout with address, payment and order review.":
-    "Panier, achat immédiat et tunnel de commande en plusieurs étapes : adresse, paiement et récapitulatif.",
-  "Marketplace model: any user can publish products with image uploads, validated by an administrator before going live.":
-    "Modèle marketplace : tout utilisateur peut publier des produits avec images, validés par un administrateur avant leur mise en ligne.",
-  "Order management for buyers, sellers and administrators, including order confirmation and shipping updates.":
-    "Gestion des commandes pour les acheteurs, vendeurs et administrateurs, avec confirmation de commande et suivi d'expédition.",
-  "Administration dashboard with statistics, plus management of users, products and orders.":
-    "Tableau de bord d'administration avec statistiques, ainsi que la gestion des utilisateurs, des produits et des commandes.",
-  "AI chatbot using Google Gemini that answers questions about the site and recommends products.":
-    "Chatbot IA basé sur Google Gemini qui répond aux questions sur le site et recommande des produits.",
-  "Complete REST API built with Express and Mongoose, with separate models for users, products and orders.":
-    "API REST complète construite avec Express et Mongoose, avec des modèles distincts pour les utilisateurs, les produits et les commandes.",
-  "Private API routes protected by a JWT verification middleware, with an administration area for moderating products and orders.":
-    "Routes d'API privées protégées par un middleware de vérification JWT, avec un espace d'administration pour modérer les produits et les commandes.",
-  "Product image upload handled with Multer.":
-    "Téléversement des images de produits géré avec Multer.",
-  "Frontend deployed on Vercel and backend on Render, with a MongoDB Atlas database.":
-    "Frontend déployé sur Vercel et backend sur Render, avec une base de données MongoDB Atlas.",
-  "Designing an order flow shared between buyers, sellers and administrators.":
-    "Concevoir un flux de commande partagé entre acheteurs, vendeurs et administrateurs.",
-  "Adding an approval step so that user-submitted products are reviewed before publication.":
-    "Ajouter une étape de validation pour que les produits soumis par les utilisateurs soient vérifiés avant publication.",
-  "Connecting a generative AI assistant to the catalogue so that it can return real products.":
-    "Connecter un assistant d'IA générative au catalogue pour qu'il puisse renvoyer de vrais produits.",
-  "Coordinating the work of a five-person team on a single full-stack codebase.":
-    "Coordonner le travail d'une équipe de cinq personnes sur une même base de code full-stack.",
   "A platform designed to help Algerian students access previous exams and educational resources.":
     "Une plateforme conçue pour aider les étudiants algériens à accéder aux anciens examens et aux ressources éducatives.",
   "Detecting parking space availability from a camera feed.":

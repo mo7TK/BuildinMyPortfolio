@@ -2211,6 +2211,10 @@
     border-color var(--transition-fast) var(--ease-standard);
 }
 
+.project-dialog-header-actions a {
+  text-decoration: none;
+}
+
 .project-share-button:hover {
   color: var(--color-accent);
   border-color: var(--color-accent);

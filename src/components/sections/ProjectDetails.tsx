@@ -158,6 +158,16 @@ function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
             ))}
           </p>
           <div className="project-dialog-header-actions">
+            {project.githubUrl ? (
+              <a
+                className="project-share-button"
+                href={project.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                GitHub
+              </a>
+            ) : null}
             <button
               className="project-share-button"
               type="button"
@@ -252,20 +262,8 @@ function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
               title={t("Technical challenges")}
               items={project.challenges}
             />
-            {project.githubUrl ||
-            project.liveDemoUrl ||
-            project.caseStudyUrl ? (
+            {project.liveDemoUrl || project.caseStudyUrl ? (
               <div className="project-dialog-actions">
-                {project.githubUrl ? (
-                  <a
-                    className="button button-secondary"
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    GitHub
-                  </a>
-                ) : null}
                 {project.liveDemoUrl ? (
                   <a
                     className="button button-primary"
