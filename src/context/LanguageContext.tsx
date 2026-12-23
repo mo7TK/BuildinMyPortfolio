@@ -203,7 +203,7 @@ const translations: Record<string, string> = {
   Backend: "Backend",
   Mobile: "Mobile",
   Databases: "Bases de données",
-  "DevOps & Tools": "DevOps et outils",
+  "DevOps & Tools": "Outils",
   "Operating Systems": "Systèmes d'exploitation",
   "Computer vision / Mobile": "Vision par ordinateur / Mobile",
   "Education platform": "Plateforme éducative",

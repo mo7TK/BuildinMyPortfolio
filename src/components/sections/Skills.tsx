@@ -6,13 +6,13 @@ import SectionHeading from "../ui/SectionHeading";
 import { useLanguage } from "../../context/LanguageContext";
 
 const skillCategories = [
-  { title: "Languages", symbol: "</>" },
-  { title: "Frontend", symbol: "◧" },
-  { title: "Backend", symbol: "{ }" },
-  { title: "Mobile", symbol: "▯" },
-  { title: "Databases", symbol: "▤" },
-  { title: "DevOps & Tools", symbol: "⚙" },
-  { title: "Operating Systems", symbol: "⌘" },
+  { title: "Languages" },
+  { title: "Frontend" },
+  { title: "Backend" },
+  { title: "Mobile" },
+  { title: "Databases" },
+  { title: "DevOps & Tools" },
+  { title: "Operating Systems" },
 ];
 
 function groupSkillsByCategory(skillList: Skill[]) {
@@ -68,7 +68,7 @@ function Skills() {
       </div>
 
       <div className="skills-groups">
-        {skillCategories.map(({ title, symbol }, categoryIndex) => (
+        {skillCategories.map(({ title }, categoryIndex) => (
           <article
             className="skill-group"
             key={title}
@@ -77,9 +77,6 @@ function Skills() {
             <div className="skill-group-heading">
               <span className="skill-group-number" aria-hidden="true">
                 {String(categoryIndex + 1).padStart(2, "0")}
-              </span>
-              <span className="skill-group-symbol" aria-hidden="true">
-                {symbol}
               </span>
               <h3>{t(title)}</h3>
             </div>

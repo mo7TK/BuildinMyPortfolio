@@ -113,16 +113,6 @@ function Experience() {
                     ))}
                   </ul>
                 ) : null}
-                {item.link ? (
-                  <a
-                    className="text-link"
-                    href={item.link}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {t("Learn more")} ↗
-                  </a>
-                ) : null}
               </article>
             </li>
           ))}
