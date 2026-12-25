@@ -20,6 +20,8 @@ export interface Project {
   githubUrl?: string;
   liveDemoUrl?: string;
   websiteUrl?: string;
+  /** Text of the website button. Defaults to "Visit website". */
+  websiteLabel?: string;
   caseStudyUrl?: string;
   problem?: string;
   solution?: string;

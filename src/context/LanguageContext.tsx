@@ -174,6 +174,7 @@ const translations: Record<string, string> = {
   Featured: "À la une",
   "Explore project": "Explorer le projet",
   "Live Demo": "Démo en ligne",
+  "Visit website": "Visiter le site",
   "Discover more about Parkora": "Découvrir plus sur Parkora",
   "View repository": "Voir le dépôt",
   Problem: "Problème",
@@ -219,60 +220,96 @@ const translations: Record<string, string> = {
     "Un système intelligent de détection des places de stationnement disponibles.",
   "Parkora – Intelligent Parking Management System":
     "Parkora – Système intelligent de gestion du stationnement",
-  "An intelligent parking management system that automates parking-space detection and occupancy monitoring.":
-    "Un système intelligent de gestion du stationnement qui automatise la détection des places et le suivi de leur occupation.",
-  "Final-year project (team of two) – Computer vision-based smart parking system":
-    "Projet de fin d'études (en binôme) – Système de stationnement intelligent basé sur la vision par ordinateur",
-  "Parkora is a full-stack intelligent parking management solution designed to automate parking-space detection and simplify occupancy monitoring through computer vision.":
-    "Parkora est une solution full-stack de gestion intelligente du stationnement, conçue pour automatiser la détection des places disponibles et faciliter leur suivi grâce à la vision par ordinateur.",
-  "The system processes camera feeds to analyze parking-space occupancy using YOLOv8. Detection results are transmitted to the backend to update parking availability information and make it accessible through the application's different interfaces.":
-    "Le système exploite les flux vidéo de caméras pour analyser l'occupation des places de stationnement à l'aide de YOLOv8. Les résultats de détection sont transmis au backend afin de mettre à jour les informations de disponibilité et de les rendre accessibles aux différentes interfaces de l'application.",
-  "The solution consists of two complementary interfaces: a mobile application that allows users to locate parking areas, check availability on a map and view detailed parking layouts; and a web-based management dashboard that provides parking operators with a centralized view of occupancy, camera feeds and usage statistics.":
-    "La solution s'articule autour de deux interfaces complémentaires : une application mobile permettant aux utilisateurs de localiser les parkings, consulter leur disponibilité sur une carte et visualiser le plan détaillé des places ; et une interface web destinée aux gestionnaires, offrant une vue centralisée sur l'occupation du parking, les flux des caméras et les statistiques de fréquentation.",
+  "A smart parking platform that detects free spaces from a camera feed and shows them live in a mobile app, with online reservation and a management back office.":
+    "Une plateforme de stationnement intelligent qui détecte les places libres à partir d'une caméra et les affiche en direct dans une application mobile, avec réservation en ligne et back-office de gestion.",
+  "Parkora is a smart parking platform that shows drivers which spaces are free before they arrive. A camera films the car park, a computer vision model determines the state of each space, and the result appears live on a map and on an interactive plan of the car park.":
+    "Parkora est une plateforme de stationnement intelligent qui indique aux conducteurs les places libres avant même leur arrivée. Une caméra filme le parking, un modèle de vision par ordinateur détermine l'état de chaque place, et le résultat s'affiche en direct sur une carte et sur un plan interactif du parking.",
+  "The platform brings three roles together. Drivers find, reserve and navigate to a car park from the mobile app. Managers supervise their own car park, its reservations and its live video from a web back office. The administrator creates the car parks and manages manager and client accounts.":
+    "La plateforme réunit trois rôles. Les conducteurs trouvent un parking, réservent une place et lancent l'itinéraire depuis l'application mobile. Les gestionnaires supervisent leur parking, ses réservations et sa vidéo en direct depuis un back-office web. L'administrateur crée les parkings et gère les comptes gestionnaires et clients.",
+  "The approach relies on a camera rather than a sensor in every space: one video feed covers many spaces, and a new car park is added by outlining its spaces on an image, without changing the server or the mobile app.":
+    "L'approche repose sur une caméra plutôt que sur un capteur par place : un seul flux vidéo couvre de nombreuses places, et un nouveau parking s'ajoute en délimitant ses places sur une image, sans modifier le serveur ni l'application mobile.",
+  "Drivers look for a space without knowing what is available, managers have no real-time view of their car park, and solutions based on physical sensors require costly installation work for every space.":
+    "Les conducteurs cherchent une place sans connaître les disponibilités, les gestionnaires n'ont aucune vue en temps réel de leur parking, et les solutions à capteurs physiques imposent des travaux coûteux pour chaque place.",
+  "A camera-based system that detects occupancy automatically, shares it live with drivers and gives managers a single tool to supervise their car park and its reservations.":
+    "Un système basé sur la caméra qui détecte automatiquement l'occupation, la partage en direct avec les conducteurs et offre aux gestionnaires un outil unique pour superviser leur parking et ses réservations.",
+  "YOLOv8 locates the vehicles in the image, then a geometric test checks which spaces they occupy. The FastAPI server combines these results with current reservations and sends the state of each space (free, occupied or reserved) to the app over WebSocket.":
+    "YOLOv8 localise les véhicules dans l'image, puis un test géométrique vérifie quelles places ils occupent. Le serveur FastAPI croise ces résultats avec les réservations en cours et envoie l'état de chaque place (libre, occupée ou réservée) à l'application via WebSocket.",
+  "Interactive map of car parks and a list of nearby ones sorted using the driver's position.":
+    "Carte interactive des parkings et liste des parkings à proximité, triée selon la position du conducteur.",
+  "Live plan of the car park, with each space shown as free, occupied or reserved.":
+    "Plan du parking en direct, où chaque place apparaît comme libre, occupée ou réservée.",
+  "Reservation by time slot, with the space chosen directly on the plan, plus tracking, history and cancellation.":
+    "Réservation par créneau horaire avec choix de la place directement sur le plan, puis suivi, historique et annulation.",
+  "Favourite car parks and directions to the entrance through Google Maps.":
+    "Parkings favoris et itinéraire jusqu'à l'entrée via Google Maps.",
+  "Manager area: live video with detection results overlaid, statistics, reservations, opening hours and rates.":
+    "Espace gestionnaire : vidéo en direct avec les résultats de détection superposés, statistiques, réservations, horaires et tarifs.",
+  "Administrator area to create car parks, assign managers and manage client accounts.":
+    "Espace administrateur pour créer les parkings, leur affecter des gestionnaires et gérer les comptes clients.",
+  "Complete chain built end to end, from the camera image to the driver's phone.":
+    "Chaîne complète réalisée de bout en bout, de l'image de la caméra jusqu'au téléphone du conducteur.",
+  "One WebSocket channel per car park, so each update only reaches the users viewing it.":
+    "Un canal WebSocket par parking, pour que chaque mise à jour n'atteigne que les utilisateurs qui le consultent.",
+  "Resilient live display: the server keeps the last known state and the app reconnects automatically.":
+    "Affichage en direct résilient : le serveur conserve le dernier état connu et l'application se reconnecte automatiquement.",
+  "Protected access: JWT authentication, separate administrator and manager areas, and a secret key for data sent by the detection module.":
+    "Accès protégés : authentification JWT, espaces administrateur et gestionnaire distincts, et clé secrète pour les données envoyées par le module de détection.",
+  "Interactive OpenCV tool for outlining each space in four clicks, adapted to the camera's perspective.":
+    "Outil interactif développé avec OpenCV pour délimiter chaque place en quatre clics, selon la perspective de la caméra.",
+  "Training a YOLO model on miniature cars so that the system could be tested on a scale model, where vehicles look different from those in standard datasets.":
+    "Entraîner un modèle YOLO sur des voitures miniatures afin de tester le système à échelle réduite, où les véhicules diffèrent de ceux des jeux de données classiques.",
+  "Assigning each vehicle to the right space despite perspective: its bounding box can overlap several spaces, so both its centre and its ground contact point are tested against each outlined area.":
+    "Associer chaque véhicule à la bonne place malgré la perspective : son cadre de détection peut chevaucher plusieurs places, donc son centre et son point de contact au sol sont tous deux testés dans chaque zone délimitée.",
+  "Keeping detection live on standard hardware by analysing one frame in five and reusing the last result in between.":
+    "Garder une détection en direct sur du matériel standard en analysant une image sur cinq et en réutilisant le dernier résultat entre-temps.",
+  "Preventing double bookings by checking that time slots do not overlap before confirming a reservation.":
+    "Éviter les doubles réservations en vérifiant que les créneaux ne se chevauchent pas avant de confirmer.",
   "Smart Parking / Computer Vision / Full Stack Development":
     "Stationnement intelligent / Vision par ordinateur / Développement full-stack",
-  "Automatically detecting parking-space availability from camera feeds.":
-    "Détecter automatiquement la disponibilité des places de stationnement à partir des flux des caméras.",
-  "A YOLOv8-based system that analyzes parking occupancy and provides the results through a backend and complementary user interfaces.":
-    "Un système basé sur YOLOv8 qui analyse l'occupation du parking et transmet les résultats via un backend et des interfaces utilisateur complémentaires.",
-  "Camera feeds are analyzed to detect occupancy, detection results are sent to the backend and availability information is exposed to the mobile and web interfaces.":
-    "Les flux des caméras sont analysés pour détecter l'occupation, les résultats sont envoyés au backend et les informations de disponibilité sont mises à disposition des interfaces mobile et web.",
-  "Automatic vehicle detection and parking-space occupancy analysis from camera feeds using YOLOv8.":
-    "Détection automatique des véhicules et analyse de l'occupation des places à partir des flux vidéo des caméras avec YOLOv8.",
-  "Parking availability monitoring with a distinction between free and occupied spaces.":
-    "Suivi de la disponibilité des places avec distinction entre places libres et occupées.",
-  "Mobile application featuring an interactive map to locate parking areas and check availability.":
-    "Application mobile avec carte interactive permettant de localiser les parkings et consulter leur disponibilité.",
-  "Detailed parking layout displaying individual spaces and their occupancy status.":
-    "Plan détaillé du parking affichant individuellement les places et leur état d'occupation.",
-  "Live camera feed interface with visual overlays showing detection results.":
-    "Visualisation des flux caméra en direct avec superposition des résultats de détection.",
-  "Management dashboard displaying occupancy indicators, statistics and parking information.":
-    "Tableau de bord gestionnaire présentant les indicateurs d'occupation, les statistiques et les informations du parking.",
-  "Reservation management and monitoring through the management interface.":
-    "Gestion et suivi des réservations depuis l'interface de gestion.",
-  "Integration of a computer vision system based on Python and YOLOv8 to automate parking-space occupancy detection.":
-    "Intégration d'un système de vision par ordinateur basé sur Python et YOLOv8 pour automatiser la détection de l'occupation des places.",
-  "Full-stack architecture connecting video processing, a FastAPI backend, MongoDB database and multiple user interfaces.":
-    "Architecture full-stack reliant le traitement vidéo, une API backend FastAPI, une base de données MongoDB et plusieurs interfaces utilisateur.",
-  "Real-time communication using WebSockets to transmit information between system components.":
-    "Communication temps réel via WebSockets pour la transmission des informations entre les composants du système.",
-  "Cross-platform mobile application developed with React Native, Expo and TypeScript.":
-    "Développement d'une application mobile multiplateforme avec React Native, Expo et TypeScript.",
-  "Web-based management interface developed with React, Vite and TypeScript.":
-    "Développement d'une interface web de gestion avec React, Vite et TypeScript.",
-  "Unified solution combining intelligent detection, data visualization and parking management within a single ecosystem.":
-    "Conception d'une solution réunissant détection intelligente, visualisation des données et gestion du stationnement au sein d'un même écosystème.",
-  "Reliably detecting parking-space occupancy from camera images and associating detected vehicles with their corresponding spaces.":
-    "Détection fiable de l'occupation des places à partir des images des caméras et association des véhicules aux emplacements correspondants.",
-  "Maintaining consistent transmission of detection results between the video-processing system, backend and user interfaces.":
-    "Transmission cohérente des résultats de détection entre le système de traitement vidéo, le backend et les interfaces utilisateur.",
-  "Updating availability information to keep the parking occupancy representation current.":
-    "Actualisation des disponibilités afin de maintenir une représentation à jour de l'occupation du parking.",
-  "Integrating multiple technologies and independent components into a coherent architecture.":
-    "Intégration de plusieurs technologies et composants indépendants dans une architecture cohérente.",
-  "Displaying camera feeds, detection results and parking availability indicators simultaneously in the management interface.":
-    "Visualisation simultanée des flux vidéo, des détections et des indicateurs de disponibilité dans l'interface de gestion.",
+  "BTB – Basketball Club Management Platform":
+    "BTB – Plateforme de gestion d'un club de basket",
+  "A bilingual website and member area for a basketball club in Béjaïa: online registration, matches, training sessions, player files, payments and finances, with access adapted to each role.":
+    "Un site bilingue avec espace membre pour un club de basket de Béjaïa : inscription en ligne, matchs, entraînements, dossiers des joueurs, paiements et finances, avec des accès adaptés à chaque rôle.",
+  "BTB is a full-stack web application for Basketball Team Béjaïa, a club with teams from under-9s to veterans. It was developed as a team project and combines a public website with a private member area.":
+    "BTB est une application web full-stack destinée au Basketball Team Béjaïa, un club qui compte des équipes des U9 aux vétérans. Développée en équipe, elle réunit un site public et un espace membre privé.",
+  "The public site presents upcoming matches, open training sessions and age categories, and lets new players register online. Once their request is approved by the club's board, they get access to the member area.":
+    "Le site public présente les prochains matchs, les entraînements ouverts et les catégories d'âge, et permet aux nouveaux joueurs de s'inscrire en ligne. Une fois leur demande validée par le bureau du club, ils accèdent à l'espace membre.",
+  "The member area adapts to ten roles, from president and treasurer to coach and player. Each person only sees the pages and data they need, and these rules are enforced on the server and in the database, not only in the interface.":
+    "L'espace membre s'adapte à dix rôles, du président et du trésorier au coach et au joueur. Chacun ne voit que les pages et les données dont il a besoin, et ces règles sont appliquées sur le serveur et dans la base de données, pas seulement dans l'interface.",
+  "Sports Club Management / Full Stack Development":
+    "Gestion de club sportif / Développement full-stack",
+  "A club has to handle registrations, medical forms, schedules and fees paid in instalments for many age groups, while keeping its players' personal data private.":
+    "Un club doit gérer les inscriptions, les fiches médicales, les plannings et les cotisations payées en plusieurs fois pour de nombreuses catégories d'âge, tout en protégeant les données personnelles de ses joueurs.",
+  "A single platform where families register online, the board approves requests and tracks payments, coaches plan sessions, and players follow their schedule and their file.":
+    "Une plateforme unique où les familles s'inscrivent en ligne, le bureau valide les demandes et suit les paiements, les coachs planifient les séances, et les joueurs consultent leur planning et leur dossier.",
+  "Next.js renders the pages and handles sensitive actions through server routes that check the session, the role and the submitted data. Supabase provides authentication, the PostgreSQL database and private file storage, protected by row-level security rules.":
+    "Next.js affiche les pages et traite les actions sensibles via des routes serveur qui vérifient la session, le rôle et les données envoyées. Supabase fournit l'authentification, la base PostgreSQL et le stockage privé des fichiers, protégés par des règles de sécurité au niveau des lignes.",
+  "Online registration with the age category calculated automatically, parent details required for minors and a PDF form ready to print.":
+    "Inscription en ligne avec catégorie d'âge calculée automatiquement, coordonnées d'un parent obligatoires pour les mineurs et fiche PDF prête à imprimer.",
+  "Approval of new players by the board, with a file tracking the documents each player has submitted.":
+    "Validation des nouveaux joueurs par le bureau, avec un dossier qui suit les documents déposés par chacun.",
+  "Match and training calendars, recurring sessions and a choice of which sessions appear on the public home page.":
+    "Calendriers des matchs et des entraînements, séances récurrentes et choix des séances affichées sur la page d'accueil publique.",
+  "Payments in one or several instalments, with status tracking and PDF export.":
+    "Paiements en une ou plusieurs tranches, avec suivi du statut et export PDF.",
+  "Finance dashboard with charts showing amounts collected, amounts due and the breakdown by category.":
+    "Tableau de bord financier avec des graphiques sur les montants collectés, les montants restants et la répartition par catégorie.",
+  "Notifications sent to the players and staff concerned when a match, a session or a payment is recorded.":
+    "Notifications envoyées aux joueurs et à l'encadrement concernés lorsqu'un match, une séance ou un paiement est enregistré.",
+  "Interface available in French and Arabic, including a full right-to-left layout.":
+    "Interface disponible en français et en arabe, avec une mise en page complète de droite à gauche.",
+  "Permissions enforced at two levels: in the server routes and through PostgreSQL row-level security.":
+    "Droits appliqués à deux niveaux : dans les routes serveur et par la sécurité au niveau des lignes de PostgreSQL.",
+  "Private documents served through temporary signed links instead of public addresses.":
+    "Documents privés accessibles par des liens signés temporaires plutôt que par des adresses publiques.",
+  "Responsive design with light and dark modes.":
+    "Design responsive avec modes clair et sombre.",
+  "Preventing members from changing their own role or approving themselves, since row-level rules do not filter columns: a database trigger checks every profile update.":
+    "Empêcher un membre de changer son propre rôle ou de se valider lui-même, alors que les règles par ligne ne filtrent pas les colonnes : un trigger en base contrôle chaque modification de profil.",
+  "Making sure a double click never records two instalments, by updating a payment only if it has not changed in the meantime.":
+    "Garantir qu'un double clic n'enregistre jamais deux tranches, en ne modifiant un paiement que s'il n'a pas changé entre-temps.",
+  "Keeping dates, times and names readable when French, Arabic and numbers are mixed in a right-to-left page.":
+    "Garder des dates, des heures et des noms lisibles lorsque le français, l'arabe et les chiffres se mélangent dans une page de droite à gauche.",
   "FurnishUp – Furniture Marketplace": "FurnishUp – Marketplace de meubles",
   "A full-stack furniture marketplace covering the whole buying and selling cycle: catalogue, cart, checkout, seller space, admin back office and an AI assistant connected to the database.":
     "Une marketplace de meubles full-stack couvrant tout le cycle d'achat et de vente : catalogue, panier, commande, espace vendeur, back-office administrateur et assistant IA connecté à la base de données.",

@@ -29,7 +29,7 @@ function App() {
       </div>
 
       <footer className="site-footer">
-        <span>Mohammed El Mimoune Trad Khodja</span>
+        <span>© 2026 Mohammed El Mimoune Trad Khodja</span>
         <a href="#top">Back to top</a>
       </footer>
     </SiteLayout>

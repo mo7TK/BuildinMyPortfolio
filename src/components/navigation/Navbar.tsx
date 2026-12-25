@@ -114,7 +114,7 @@ function Navbar({ items }: NavbarProps) {
     <header className={`site-header ${isScrolled ? "is-scrolled" : ""}`}>
       <a className="brand" href="#top" aria-label="Back to the top">
         <span className="brand-mark" aria-hidden="true">
-          &lt;FD /&gt;
+          &lt;MT /&gt;
         </span>
         <span>Mohammed El Mimoune</span>
       </a>

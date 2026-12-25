@@ -218,7 +218,7 @@ function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  {t("Discover more about Parkora")}
+                  {t(project.websiteLabel ?? "Visit website")}
                 </a>
               ) : null}
             </div>

@@ -65,7 +65,7 @@ export const repositories: Repository[] = [];
 
 export const contactConfig: ContactConfig = {
   email: "tradkhodja.mohammed1@gmail.com",
-  linkedinUrl: "https://www.linkedin.com/in/mimoune-trad-khodja/",
+  linkedinUrl: "https://www.linkedin.com/in/mohammed-trad-khodja/",
   githubUrl: githubConfig.profileUrl,
 };
 
@@ -96,70 +96,16 @@ export const aboutHighlights: AboutHighlight[] = [
   },
 ];
 
-const projectItems: Project[] = [
-  {
-    id: "secret-bookmaker",
-    title: "Secret Bookmaker – Paris sociaux temps réel",
-    description:
-      "PWA multijoueur de paris sociaux entre amis avec cotes dynamiques, votes à l'aveugle et mini-jeux temps réel.",
-    subtitle:
-      "Projet personnel (solo) – PWA multijoueur temps réel de paris sociaux et mini-jeux",
-    longDescription: [
-      "Secret Bookmaker est une Progressive Web App (PWA) full-stack de paris sociaux entre amis, conçue et déployée en solo de l'API jusqu'au VPS de production.",
-      "Les joueurs rejoignent un groupe privé par lien d'invitation, misent leurs Coins virtuels à l'aveugle sur des paris personnalisés à cotes dynamiques, puis assistent ensemble à une salle de révélation synchronisée en temps réel via WebSocket où les cartes se retournent une à une.",
-      "L'application enrichit l'expérience avec un véritable écosystème de mini-jeux et d'interactions : duels 1v1 avec gestion des litiges, roue quotidienne de défis, Boutique Noire de gages individuels ou collectifs, Roulette Russe, Bombe à retardement multijoueur et outils complets de modération UGC.",
-    ],
-    technologies: [
-      "React 19",
-      "TypeScript",
-      "Vite",
-      "Tailwind CSS v4",
-      "Motion",
-      "PWA",
-      "FastAPI",
-      "SQLAlchemy 2.0",
-      "PostgreSQL 16",
-      "Alembic",
-      "WebSocket",
-      "Docker Compose",
-      "Nginx",
-    ],
-    category: "Jeux",
-    year: 2026,
-    status: "finished",
-    image: "/assets/projects/secret-bookmaker-placeholder.svg",
-    featured: true,
-    keyFeatures: [
-      "Sessions privées par code/lien d’invitation, authentification sans friction (JWT), classement et économie virtuelle (1 000 Coins, faillites et système de RSA)",
-      "Création de paris personnalisés (2 à 4 choix à cotes dynamiques) et votes à l’aveugle",
-      "Salle de révélation dramatique synchronisée en temps réel via WebSocket natif FastAPI avec animations Motion et confettis",
-      "Duels 1v1 avec mise, déclaration de victoire, contestation et arbitrage des litiges",
-      "Mini-jeux sociaux temps réel : Roue quotidienne de défis, Roulette Russe et Bombe à retardement multijoueur",
-      "Boutique Noire : gages individuels (avec paiement de rançon) et gages collectifs bloquant la session",
-      "Panel d’administration de session, modération UGC (signalements, expulsion) et suppression de compte conforme aux exigences stores",
-      "PWA installable avec déduplication des requêtes GET en vol et déploiement Docker Compose + Nginx SSL",
-    ],
-    highlights: [
-      "Backend Python 100% asynchrone : FastAPI + SQLAlchemy 2.0 Async + asyncpg + PostgreSQL 16 + migrations Alembic",
-      "Temps réel natif via WebSocket FastAPI avec proxy Nginx sans buffering et gestion des reconnexions",
-      "Frontend moderne React 19 + Vite + Tailwind CSS v4 + Motion + vite-plugin-pwa",
-      "Déploiement production durci sur VPS : Docker Compose multi-conteneurs, Nginx reverse proxy, SSL Let’s Encrypt, GZip, rate limiting anti-DoS et headers de sécurité",
-    ],
-    challenges: [
-      "Synchronisation fiable d’états multijoueurs temps réel via WebSocket (révélation étape par étape, bombe à retardement, gages bloquants)",
-      "Garantie de la cohérence transactionnelle de l’économie virtuelle en contexte asynchrone (mises, cotes, gains, duels et rançons)",
-      "Configuration Nginx production combinant API REST rate-limitée, WebSockets persistants (WSS) et distribution de la PWA",
-    ],
-  },
+export const projects: Project[] = [
   {
     id: "parkora",
     title: "Parkora – Intelligent Parking Management System",
     description:
-      "An intelligent parking management system that automates parking-space detection and occupancy monitoring.",
+      "A smart parking platform that detects free spaces from a camera feed and shows them live in a mobile app, with online reservation and a management back office.",
     longDescription: [
-      "Parkora is a full-stack intelligent parking management solution designed to automate parking-space detection and simplify occupancy monitoring through computer vision.",
-      "The system processes camera feeds to analyze parking-space occupancy using YOLOv8. Detection results are transmitted to the backend to update parking availability information and make it accessible through the application's different interfaces.",
-      "The solution consists of two complementary interfaces: a mobile application that allows users to locate parking areas, check availability on a map and view detailed parking layouts; and a web-based management dashboard that provides parking operators with a centralized view of occupancy, camera feeds and usage statistics.",
+      "Parkora is a smart parking platform that shows drivers which spaces are free before they arrive. A camera films the car park, a computer vision model determines the state of each space, and the result appears live on a map and on an interactive plan of the car park.",
+      "The platform brings three roles together. Drivers find, reserve and navigate to a car park from the mobile app. Managers supervise their own car park, its reservations and its live video from a web back office. The administrator creates the car parks and manages manager and client accounts.",
+      "The approach relies on a camera rather than a sensor in every space: one video feed covers many spaces, and a new car park is added by outlining its spaces on an image, without changing the server or the mobile app.",
     ],
     technologies: [
       "React Native",
@@ -170,42 +116,92 @@ const projectItems: Project[] = [
       "Python",
       "FastAPI",
       "YOLOv8",
+      "OpenCV",
       "MongoDB",
       "WebSockets",
+      "JWT",
     ],
     category: "Smart Parking / Computer Vision / Full Stack Development",
     image: "/assets/projects/parkora-cover-final.png",
     featured: true,
     websiteUrl: "https://parkoravitrinesite.vercel.app/",
+    websiteLabel: "Discover more about Parkora",
     problem:
-      "Automatically detecting parking-space availability from camera feeds.",
+      "Drivers look for a space without knowing what is available, managers have no real-time view of their car park, and solutions based on physical sensors require costly installation work for every space.",
     solution:
-      "A YOLOv8-based system that analyzes parking occupancy and provides the results through a backend and complementary user interfaces.",
+      "A camera-based system that detects occupancy automatically, shares it live with drivers and gives managers a single tool to supervise their car park and its reservations.",
     howItWorks:
-      "Camera feeds are analyzed to detect occupancy, detection results are sent to the backend and availability information is exposed to the mobile and web interfaces.",
+      "YOLOv8 locates the vehicles in the image, then a geometric test checks which spaces they occupy. The FastAPI server combines these results with current reservations and sends the state of each space (free, occupied or reserved) to the app over WebSocket.",
     keyFeatures: [
-      "Automatic vehicle detection and parking-space occupancy analysis from camera feeds using YOLOv8.",
-      "Parking availability monitoring with a distinction between free and occupied spaces.",
-      "Mobile application featuring an interactive map to locate parking areas and check availability.",
-      "Detailed parking layout displaying individual spaces and their occupancy status.",
-      "Live camera feed interface with visual overlays showing detection results.",
-      "Management dashboard displaying occupancy indicators, statistics and parking information.",
-      "Reservation management and monitoring through the management interface.",
+      "Interactive map of car parks and a list of nearby ones sorted using the driver's position.",
+      "Live plan of the car park, with each space shown as free, occupied or reserved.",
+      "Reservation by time slot, with the space chosen directly on the plan, plus tracking, history and cancellation.",
+      "Favourite car parks and directions to the entrance through Google Maps.",
+      "Manager area: live video with detection results overlaid, statistics, reservations, opening hours and rates.",
+      "Administrator area to create car parks, assign managers and manage client accounts.",
     ],
     highlights: [
-      "Integration of a computer vision system based on Python and YOLOv8 to automate parking-space occupancy detection.",
-      "Full-stack architecture connecting video processing, a FastAPI backend, MongoDB database and multiple user interfaces.",
-      "Real-time communication using WebSockets to transmit information between system components.",
-      "Cross-platform mobile application developed with React Native, Expo and TypeScript.",
-      "Web-based management interface developed with React, Vite and TypeScript.",
-      "Unified solution combining intelligent detection, data visualization and parking management within a single ecosystem.",
+      "Complete chain built end to end, from the camera image to the driver's phone.",
+      "One WebSocket channel per car park, so each update only reaches the users viewing it.",
+      "Resilient live display: the server keeps the last known state and the app reconnects automatically.",
+      "Protected access: JWT authentication, separate administrator and manager areas, and a secret key for data sent by the detection module.",
+      "Interactive OpenCV tool for outlining each space in four clicks, adapted to the camera's perspective.",
     ],
     challenges: [
-      "Reliably detecting parking-space occupancy from camera images and associating detected vehicles with their corresponding spaces.",
-      "Maintaining consistent transmission of detection results between the video-processing system, backend and user interfaces.",
-      "Updating availability information to keep the parking occupancy representation current.",
-      "Integrating multiple technologies and independent components into a coherent architecture.",
-      "Displaying camera feeds, detection results and parking availability indicators simultaneously in the management interface.",
+      "Training a YOLO model on miniature cars so that the system could be tested on a scale model, where vehicles look different from those in standard datasets.",
+      "Assigning each vehicle to the right space despite perspective: its bounding box can overlap several spaces, so both its centre and its ground contact point are tested against each outlined area.",
+      "Keeping detection live on standard hardware by analysing one frame in five and reusing the last result in between.",
+      "Preventing double bookings by checking that time slots do not overlap before confirming a reservation.",
+    ],
+  },
+  {
+    id: "btb-basketball",
+    title: "BTB – Basketball Club Management Platform",
+    description:
+      "A bilingual website and member area for a basketball club in Béjaïa: online registration, matches, training sessions, player files, payments and finances, with access adapted to each role.",
+    longDescription: [
+      "BTB is a full-stack web application for Basketball Team Béjaïa, a club with teams from under-9s to veterans. It was developed as a team project and combines a public website with a private member area.",
+      "The public site presents upcoming matches, open training sessions and age categories, and lets new players register online. Once their request is approved by the club's board, they get access to the member area.",
+      "The member area adapts to ten roles, from president and treasurer to coach and player. Each person only sees the pages and data they need, and these rules are enforced on the server and in the database, not only in the interface.",
+    ],
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase",
+      "PostgreSQL",
+      "Zod",
+      "Recharts",
+      "jsPDF",
+    ],
+    category: "Sports Club Management / Full Stack Development",
+    image: "/assets/projects/btb-basketball-cover.webp",
+    websiteUrl: "https://basket-ball-team-bejaia.vercel.app/",
+    problem:
+      "A club has to handle registrations, medical forms, schedules and fees paid in instalments for many age groups, while keeping its players' personal data private.",
+    solution:
+      "A single platform where families register online, the board approves requests and tracks payments, coaches plan sessions, and players follow their schedule and their file.",
+    howItWorks:
+      "Next.js renders the pages and handles sensitive actions through server routes that check the session, the role and the submitted data. Supabase provides authentication, the PostgreSQL database and private file storage, protected by row-level security rules.",
+    keyFeatures: [
+      "Online registration with the age category calculated automatically, parent details required for minors and a PDF form ready to print.",
+      "Approval of new players by the board, with a file tracking the documents each player has submitted.",
+      "Match and training calendars, recurring sessions and a choice of which sessions appear on the public home page.",
+      "Payments in one or several instalments, with status tracking and PDF export.",
+      "Finance dashboard with charts showing amounts collected, amounts due and the breakdown by category.",
+      "Notifications sent to the players and staff concerned when a match, a session or a payment is recorded.",
+    ],
+    highlights: [
+      "Interface available in French and Arabic, including a full right-to-left layout.",
+      "Permissions enforced at two levels: in the server routes and through PostgreSQL row-level security.",
+      "Private documents served through temporary signed links instead of public addresses.",
+      "Responsive design with light and dark modes.",
+    ],
+    challenges: [
+      "Preventing members from changing their own role or approving themselves, since row-level rules do not filter columns: a database trigger checks every profile update.",
+      "Making sure a double click never records two instalments, by updating a payment only if it has not changed in the meantime.",
+      "Keeping dates, times and names readable when French, Arabic and numbers are mixed in a right-to-left page.",
     ],
   },
   {
@@ -259,22 +255,8 @@ const projectItems: Project[] = [
       "Turning the AI model's answers into usable queries: describing the data schema in the prompt, extracting the generated query and filtering out dangerous operations before running it.",
     ],
   },
-  {
-    id: "webedu",
-    title: "WebEdu",
-    description:
-      "A platform designed to help Algerian students access previous exams and educational resources.",
-    detailedDescription:
-      "WebEdu is an educational resource platform focused on helping Algerian students access previous exams and learning materials.",
-    technologies: ["React", "Express.js", "MongoDB", "Tailwind CSS", "Vite"],
-    category: "Education platform",
-    image: "/assets/projects/webedu-placeholder.svg",
-  },
 ];
 
-export const projects: Project[] = projectItems
-  .filter((project) => project.id !== "secret-bookmaker")
-  .concat(projectItems.filter((project) => project.id === "secret-bookmaker"));
 export const skills: Skill[] = [
   {
     name: "JavaScript",
