@@ -26,8 +26,8 @@ const translations: Record<string, string> = {
     "produits utiles / systèmes réfléchis",
   "Building with curiosity and intent.":
     "Construire avec curiosité et intention.",
-  "I am Mohammed El Mimoune Trad Khodja, a Full-Stack Developer with a background in software development and computer science.":
-    "Je suis Mohammed El Mimoune Trad Khodja, développeur Full-Stack avec une formation en développement logiciel et en informatique.",
+  "I am Mohammed Trad Khodja, a Full-Stack Developer with a background in software development and computer science.":
+    "Je suis Mohammed Trad Khodja, développeur Full-Stack avec une formation en développement logiciel et en informatique.",
   "I am interested in building modern applications, solving technical problems and creating useful digital products. I enjoy understanding how the pieces fit together, from the first idea to the software foundations that make it real.":
     "Je m'intéresse à la création d'applications modernes, à la résolution de problèmes techniques et à la conception de produits numériques utiles. J'aime comprendre comment les éléments s'assemblent, de la première idée aux fondations logicielles qui la concrétisent.",
   "Problem solving": "Résolution de problèmes",

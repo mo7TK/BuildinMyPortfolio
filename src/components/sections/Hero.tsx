@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { FaLinkedin } from "react-icons/fa6";
-import profilePlaceholder from "../../assets/profile/profile-placeholder.jpg";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
+import profilePhoto from "../../assets/profile/profile-photo.jpg";
 import pixelGlasses from "../../assets/icons/pixel-glasses.png";
 import { contactConfig, socialLinks } from "../../data/data-portfolio";
 import CopyEmailButton from "../ui/CopyEmailButton";
@@ -19,6 +19,16 @@ function SocialIcon({ name }: { name?: string }) {
   if (name === "linkedin") {
     return (
       <FaLinkedin
+        aria-hidden="true"
+        focusable="false"
+        style={{ fill: "currentColor", stroke: "none" }}
+      />
+    );
+  }
+
+  if (name === "github") {
+    return (
+      <FaGithub
         aria-hidden="true"
         focusable="false"
         style={{ fill: "currentColor", stroke: "none" }}
@@ -84,7 +94,7 @@ function Hero() {
         <p className="eyebrow hero-eyebrow">
           {t("Available to build what's next")}
         </p>
-        <h1 id="hero-title">Mohammed El Mimoune Trad Khodja</h1>
+        <h1 id="hero-title">Mohammed Trad Khodja</h1>
         <p className="hero-role">{t("Full-Stack Developer")}</p>
         <p className="hero-description">
           {t(
@@ -147,8 +157,8 @@ function Hero() {
             aria-pressed={showGlasses}
           >
             <img
-              src={profilePlaceholder}
-              alt="Placeholder profile portrait for Mohammed El Mimoune Trad Khodja"
+              src={profilePhoto}
+              alt="Portrait of Mohammed Trad Khodja"
             />
             {showGlasses ? (
               <img

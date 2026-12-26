@@ -116,7 +116,7 @@ function Navbar({ items }: NavbarProps) {
         <span className="brand-mark" aria-hidden="true">
           &lt;MT /&gt;
         </span>
-        <span>Mohammed El Mimoune</span>
+        <span>Mohammed Trad Khodja</span>
       </a>
 
       <button

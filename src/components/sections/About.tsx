@@ -42,7 +42,7 @@ function About() {
           title={t("Building with curiosity and intent.")}
           titleId="about-title"
           description={t(
-            "I am Mohammed El Mimoune Trad Khodja, a Full-Stack Developer with a background in software development and computer science.",
+            "I am Mohammed Trad Khodja, a Full-Stack Developer with a background in software development and computer science.",
           )}
         />
         <p className="about-copy">

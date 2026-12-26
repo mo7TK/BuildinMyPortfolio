@@ -50,14 +50,14 @@ export const navigationItems: NavigationItem[] = [
 
 export const cvConfig: CVConfig = {
   filePath: "/assets/cv/cv.pdf",
-  previewImage: "/assets/cv/cv-preview.png",
-  title: "Mohammed El Mimoune Trad Khodja CV",
-  downloadFileName: "Mohammed-El-Mimoune-Trad-Khodja-CV.pdf",
+  previewImage: "/assets/cv/cv-preview.jpg",
+  title: "Mohammed Trad Khodja CV",
+  downloadFileName: "Mohammed-Trad-Khodja-CV.pdf",
 };
 
 export const githubConfig: GitHubConfig = {
   username: "mo7TK",
-  displayName: "Mohammed El Mimoune Trad Khodja",
+  displayName: "Mohammed Trad Khodja",
   profileUrl: "https://github.com/mo7TK",
 };
 

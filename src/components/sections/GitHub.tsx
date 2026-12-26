@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { FaGithub } from "react-icons/fa6";
 import { githubConfig } from "../../data/data-portfolio";
 import SectionHeading from "../ui/SectionHeading";
 import { useLanguage } from "../../context/LanguageContext";
@@ -7,14 +8,6 @@ interface Contribution {
   date: string;
   count: number;
   level: number;
-}
-
-function GitHubIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M9 19c-4 1.2-4-2-5-2m10 4v-3.5c0-1 .1-1.4-.5-2 1.7-.2 3.5-.8 3.5-4a3.1 3.1 0 0 0-.8-2.2A2.9 2.9 0 0 0 16.1 7S15.5 6.2 13 7c-1.3-.4-2.7-.4-4 0-2.5-.8-3.1 0-3.1 0A2.9 2.9 0 0 0 5 9.5a3.1 3.1 0 0 0-.8 2.2c0 3.2 1.8 3.8 3.5 4-.6.6-.6 1.2-.5 2V21" />
-    </svg>
-  );
 }
 
 function GitHub() {
@@ -120,7 +113,7 @@ function GitHub() {
             aria-label={`Open ${githubConfig.displayName ?? githubConfig.username} GitHub profile`}
           >
             {t("Visit GitHub profile")}
-            <GitHubIcon />
+            <FaGithub aria-hidden="true" focusable="false" />
           </a>
         ) : (
           <span className="github-placeholder-note">

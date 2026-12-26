@@ -1,5 +1,7 @@
-# CV asset
+# CV assets
 
-Replace `cv.pdf` in this directory with the real CV file, or update `cvConfig.filePath` in `src/data/portfolio.ts` if the document is stored elsewhere.
+The current CV is served from `public/assets/cv/cv.pdf`, with its first-page
+preview at `public/assets/cv/cv-preview.jpg`. The matching files in this
+directory are kept in sync as source copies.
 
-The current path is intentionally a placeholder. No fake PDF is included.
+The active paths are configured in `src/data/data-portfolio.ts`.

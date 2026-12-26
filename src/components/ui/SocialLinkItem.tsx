@@ -1,4 +1,4 @@
-import { FaLinkedin } from "react-icons/fa6";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import type { SocialLink } from "../../types/types-portfolio";
 import CopyEmailButton from "./CopyEmailButton";
 
@@ -19,6 +19,16 @@ function SocialIcon({ name }: { name?: string }) {
   if (name === "linkedin") {
     return (
       <FaLinkedin
+        aria-hidden="true"
+        focusable="false"
+        style={{ fill: "currentColor", stroke: "none" }}
+      />
+    );
+  }
+
+  if (name === "github") {
+    return (
+      <FaGithub
         aria-hidden="true"
         focusable="false"
         style={{ fill: "currentColor", stroke: "none" }}
